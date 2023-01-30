@@ -2,15 +2,15 @@
 
 ## Autorzy
 
-- Osoba 1
-- Osoba 2
-- Osoba 3
+- Michalina Wittke
+- Jakub Ludwiczak
+- Michał Traskowski
 
 - Promotor: dr Paweł Płaczek
 
 ## Temat projektu
 
-Tu wpisz temat
+Aplikacja rachunkowa dla Związku Harcerstwa Rzeczpospolitej
 
 ## Opis projektu
 
