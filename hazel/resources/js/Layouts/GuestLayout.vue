@@ -1,20 +1,35 @@
-<script setup>
-import ApplicationLogo from '@/Components/ApplicationLogo.vue';
-import { Link } from '@inertiajs/vue3';
-</script>
-
 <template>
-    <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-        <div>
-            <Link href="/">
-                <ApplicationLogo class="w-20 h-20 fill-current text-gray-500" />
-            </Link>
+    <div class="guest-layout flex w-full h-full">
+        <div class="guest-layout-image w-full" v-bind:style="{ 'background-image': 'url(' + image + ')' }">
         </div>
-
-        <div
-            class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg"
-        >
+        <div class="guest-layout-form">
             <slot />
         </div>
     </div>
 </template>
+
+<style>
+    html, body, #app {
+        height: 100%;
+    }
+
+    .guest-layout-image {
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+</style>
+
+<script>
+
+import image from "/public/login-image-big.jpeg"
+
+export default {
+    data: function () {
+        return {
+            image: image
+        }
+    }
+}
+
+</script>
