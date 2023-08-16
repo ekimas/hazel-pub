@@ -92,3 +92,9 @@ const submit = () => {
         </form>
     </GuestLayout>
 </template>
+
+<style>
+    form {
+        width: 400px;
+    }
+</style>
