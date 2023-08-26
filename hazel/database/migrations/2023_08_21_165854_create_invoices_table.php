@@ -13,27 +13,26 @@ return new class extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
-            // @TODO add FK to forces
-            //$table->id();
+            $table->foreignId('force_id')->constrained();
             $table->timestamp('date');
             $table->string('description', 255);
-            $table->string('number', 255);
-            $table->float('due');
-            $table->float('service_percentage');
-            $table->float('atm');
-            $table->float('grant_ko');
-            $table->float('grant');
-            $table->float('donation');
-            $table->float('own_money');
-            $table->float('carry_over');
-            $table->float('equipment');
-            $table->float('material');
-            $table->float('maintenance');
-            $table->float('service');
-            $table->float('transport');
-            $table->float('delegation');
-            $table->float('accommodation');
-            $table->float('salary');
+            $table->string('number', 255)->unique();
+            $table->float('due')->nullable();
+            $table->float('service_percentage')->nullable();
+            $table->float('atm')->nullable();
+            $table->float('grant_ko')->nullable();
+            $table->float('grant')->nullable();
+            $table->float('donation')->nullable();
+            $table->float('own_money')->nullable();
+            $table->float('carry_over')->nullable();
+            $table->float('equipment')->nullable();
+            $table->float('material')->nullable();
+            $table->float('maintenance')->nullable();
+            $table->float('service')->nullable();
+            $table->float('transport')->nullable();
+            $table->float('delegation')->nullable();
+            $table->float('accommodation')->nullable();
+            $table->float('salary')->nullable();
             $table->boolean('online');
         });
     }
