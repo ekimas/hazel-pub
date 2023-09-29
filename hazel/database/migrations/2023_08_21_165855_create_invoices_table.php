@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('force_id')->constrained();
+            $table->foreignId('book_id')->constrained();
             $table->timestamp('date');
             $table->string('description', 255);
             $table->string('number', 255)->unique();
