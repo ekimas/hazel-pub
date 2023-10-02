@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Repository;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+
+interface InvoiceRepositoryInterface
+{
+    public function all(): Collection;
+
+    public function store(array $attributes): Model;
+}
