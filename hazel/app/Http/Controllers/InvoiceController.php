@@ -57,4 +57,11 @@ class InvoiceController extends Controller
 
         return to_route('dashboard');
     }
+
+    public function destroy(int $id): void
+    {
+        $this->invoiceRepository->delete($id);
+
+        $this->show();
+    }
 }
