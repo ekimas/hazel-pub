@@ -28,4 +28,9 @@ class InvoiceRepository extends BaseRepository implements InvoiceRepositoryInter
     {
         return $this->model->create($attributes);
     }
+
+    public function delete(int $id)
+    {
+        $this->model->destroy($id);
+    }
 }
