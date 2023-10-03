@@ -3,7 +3,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { reactive } from 'vue';
 import { Head, router } from '@inertiajs/vue3';
 
-defineProps({ invoices: Array })
+const props = defineProps({ invoices: Array })
 
 const form = reactive({
     description: '',
@@ -28,6 +28,12 @@ const form = reactive({
 
 function submit() {
     router.post('/invoice', form)
+}
+
+function deleteInvoice(id) {
+    router.delete(`/invoice/${id}`, {
+        onBefore: () => confirm('Are you sure you want to delete this invoice?'),
+    })
 }
 </script>
 
@@ -84,15 +90,17 @@ function submit() {
                             <button type="submit">Submit</button>
                         </form>
                     </div>
-
-                    {{ invoices }}
-
                     <div class="p-6 text-gray-900">
-                        <ul v-for="invoice in invoices">
-                            <li>
-                                {{ invoice.id }}
-                            </li>
-                        </ul>
+                        <table>
+                            <tr v-for="invoice in invoices">
+                                <td>{{ invoice.date }}</td>
+                                <td>{{ invoice.description }}</td>
+                                <td>{{ invoice.number }}</td>
+                                <td>
+                                    <button type="button" @click="deleteInvoice(invoice.id)" class="btn btn-danger">Delete</button>
+                                </td>
+                            </tr>
+                        </table>
                     </div>
                 </div>
             </div>
