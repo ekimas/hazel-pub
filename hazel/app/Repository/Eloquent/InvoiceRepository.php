@@ -33,4 +33,10 @@ class InvoiceRepository extends BaseRepository implements InvoiceRepositoryInter
     {
         $this->model->destroy($id);
     }
+
+    public function update($request)
+    {
+        $invoice = $this->model->find($request['id']);
+        $invoice->update($request);
+    }
 }

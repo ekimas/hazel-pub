@@ -12,4 +12,6 @@ interface InvoiceRepositoryInterface
     public function store(array $attributes): Model;
 
     public function delete(int $id);
+
+    public function update($request);
 }
