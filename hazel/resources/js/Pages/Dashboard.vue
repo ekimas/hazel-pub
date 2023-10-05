@@ -1,34 +1,9 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { reactive } from 'vue';
-import { Head, router } from '@inertiajs/vue3';
+import { Head } from '@inertiajs/vue3';
 
-defineProps({ invoices: Array })
+const props = defineProps({ invoices: Array })
 
-const form = reactive({
-    description: '',
-    number: '',
-    due: null,
-    service_percentage: null,
-    atm: null,
-    grant_ko: null,
-    grant: null,
-    donation: null,
-    own_money: null,
-    carry_over: null,
-    equipment: null,
-    material: null,
-    maintenance: null,
-    service: null,
-    transport: null,
-    delegation: null,
-    accommodation: null,
-    salary: null,
-});
-
-function submit() {
-    router.post('/invoice', form)
-}
 </script>
 
 <template>
@@ -43,7 +18,7 @@ function submit() {
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900">
-                        <form @submit.prevent="submit">
+                        <form @submit.prevent="submit" ref="createInvoiceForm">
                             <label for="description">description:</label>
                             <input id="description" v-model="form.description" />
                             <label for="number">number:</label>
@@ -84,18 +59,83 @@ function submit() {
                             <button type="submit">Submit</button>
                         </form>
                     </div>
-
-                    {{ invoices }}
-
                     <div class="p-6 text-gray-900">
-                        <ul v-for="invoice in invoices">
-                            <li>
-                                {{ invoice.id }}
-                            </li>
-                        </ul>
+                        <form @submit.prevent="updateInvoice(invoice.id, invoice)" v-for="invoice in invoices">
+                            <input :value="invoice.description" @input="event => invoiceForm.description = event.target.value" />
+                            <input :value="invoice.number" @input="event => invoiceForm.number = event.target.value" />
+                            <input :value="invoice.due" @input="event => invoiceForm.due = event.target.value" />
+                            <input :value="invoice.service_percentage" @input="event => invoiceForm.service_percentage = event.target.value" />
+                            <input :value="invoice.atm" @input="event => invoiceForm.atm = event.target.value" />
+                            <input :value="invoice.grant_ko" @input="event => invoiceForm.grant_ko = event.target.value" />
+                            <input :value="invoice.grant" @input="event => invoiceForm.grant = event.target.value" />
+                            <input :value="invoice.donation" @input="event => invoiceForm.donation = event.target.value" />
+                            <input :value="invoice.own_money" @input="event => invoiceForm.own_money = event.target.value" />
+                            <input :value="invoice.carry_over" @input="event => invoiceForm.carry_over = event.target.value" />
+                            <input :value="invoice.equipment" @input="event => invoiceForm.equipment = event.target.value" />
+                            <input :value="invoice.material" @input="event => invoiceForm.material = event.target.value" />
+                            <input :value="invoice.maintenance" @input="event => invoiceForm.maintenance = event.target.value" />
+                            <input :value="invoice.service" @input="event => invoiceForm.service = event.target.value" />
+                            <input :value="invoice.transport" @input="event => invoiceForm.transport = event.target.value" />
+                            <input :value="invoice.delegation" @input="event => invoiceForm.delegation = event.target.value" />
+                            <input :value="invoice.accommodation" @input="event => invoiceForm.accommodation = event.target.value" />
+                            <input :value="invoice.salary" @input="event => invoiceForm.salary = event.target.value" />
+
+                            <button type="submit">Update</button>
+                            <button type="button" @click="deleteInvoice(invoice.id)" class="btn btn-danger">Delete</button>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </AuthenticatedLayout>
 </template>
+
+<script>
+import { router } from '@inertiajs/vue3';
+
+export default {
+    data() {
+        return {
+            form: {
+                description: null,
+                number: null,
+                due: null,
+                service_percentage: null,
+                atm: null,
+                grant_ko: null,
+                grant: null,
+                donation: null,
+                own_money: null,
+                carry_over: null,
+                equipment: null,
+                material: null,
+                maintenance: null,
+                service: null,
+                transport: null,
+                delegation: null,
+                accommodation: null,
+                salary: null,
+            },
+            invoiceForm: {},
+        }
+    },
+    methods: {
+        submit() {
+            router.post('/invoice', this.form)
+            this.$refs.createInvoiceForm.reset();
+        },
+        deleteInvoice(id) {
+            router.delete(`/invoice/${id}`, {
+                onBefore: () => confirm('Are you sure you want to delete this invoice?'),
+            })
+        },
+        updateInvoice(id, invoice) {
+            router.put(`/invoice/${id}`, {
+                changedFields: this.invoiceForm,
+                invoice: invoice,
+                update: true
+            })
+        },
+    },
+}
+</script>
