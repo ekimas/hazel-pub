@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\InvoicePostRequest;
+use App\Http\Requests\InvoiceRequest;
 use App\Repository\InvoiceRepositoryInterface;
+use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 
 class InvoiceController extends Controller
@@ -27,7 +28,7 @@ class InvoiceController extends Controller
         ]);
     }
 
-    public function store(InvoicePostRequest $request): \Illuminate\Http\RedirectResponse
+    public function store(InvoiceRequest $request): \Illuminate\Http\RedirectResponse
     {
         $validatedData = $request->validated();
 
@@ -55,13 +56,24 @@ class InvoiceController extends Controller
             'online' => true,
         ]);
 
-        return to_route('dashboard');
+        return Redirect::route('dashboard');
     }
 
-    public function destroy(int $id): void
+    public function destroy(int $id): \Illuminate\Http\RedirectResponse
     {
         $this->invoiceRepository->delete($id);
 
-        $this->show();
+        return Redirect::route('dashboard');
+    }
+
+    public function update(InvoiceRequest $request): \Illuminate\Http\RedirectResponse
+    {
+        $validatedData = $request->validated();
+
+        $validatedData['id'] = $request->id;
+
+        $this->invoiceRepository->update($validatedData);
+
+        return Redirect::route('dashboard');
     }
 }
