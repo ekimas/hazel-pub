@@ -41,6 +41,7 @@ class InvoiceRequest extends FormRequest
             'delegation' => ['nullable', 'numeric'],
             'accommodation' => ['nullable', 'numeric'],
             'salary' => ['nullable', 'numeric'],
+            'online' => ['boolean'],
         ];
     }
 
@@ -58,11 +59,17 @@ class InvoiceRequest extends FormRequest
                 $formsValues['invoice'][$key] = $value;
             }
 
+            $formsValues['invoice']['online'] = $formsValues['invoice']['online'] === 1;
+
             $this->replace($formsValues['invoice']);
         } else {
             foreach ($formsValues as $key => $value) {
                 if ($value === null) {
                     $formsValues[$key] = 0.0;
+                }
+
+                if ($key === 'online') {
+                    $formsValues[$key] = $value === 'true';
                 }
             }
 
