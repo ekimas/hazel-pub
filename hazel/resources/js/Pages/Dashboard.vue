@@ -2,17 +2,17 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head } from '@inertiajs/vue3';
 
-const props = defineProps({ invoices: Array })
+const props = defineProps({ invoices: Array, online: Boolean });
 
 </script>
 
 <template>
-    <Head title="Dashboard" />
+    <Head title="Dashboard" ></Head>
 
     <AuthenticatedLayout>
-        <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Dashboard</h2>
-        </template>
+<!--        <template #header>-->
+<!--            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Dashboard</h2>-->
+<!--        </template>-->
 
         <div class="py-12">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
@@ -55,6 +55,7 @@ const props = defineProps({ invoices: Array })
                             <input id="accommodation" v-model="form.accommodation" />
                             <label for="salary">salary:</label>
                             <input id="salary" v-model="form.salary" />
+                            <input type="hidden" id="online" :value="online" />
 
                             <button type="submit">Submit</button>
                         </form>
@@ -79,6 +80,7 @@ const props = defineProps({ invoices: Array })
                             <input :value="invoice.delegation" @input="event => invoiceForm.delegation = event.target.value" />
                             <input :value="invoice.accommodation" @input="event => invoiceForm.accommodation = event.target.value" />
                             <input :value="invoice.salary" @input="event => invoiceForm.salary = event.target.value" />
+                            <input :value="invoice.online" disabled/>
 
                             <button type="submit">Update</button>
                             <button type="button" @click="deleteInvoice(invoice.id)" class="btn btn-danger">Delete</button>
@@ -115,6 +117,7 @@ export default {
                 delegation: null,
                 accommodation: null,
                 salary: null,
+                online: this.online,
             },
             invoiceForm: {},
         }
