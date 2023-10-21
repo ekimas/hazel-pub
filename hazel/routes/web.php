@@ -33,7 +33,8 @@ Route::get('/', function () {
  * ==============================
  */
 
-Route::get('/dashboard', [InvoiceController::class, 'show'])->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/finances', [InvoiceController::class, 'showOffline'])->middleware(['auth', 'verified'])->name('finances');
+Route::get('/bank', [InvoiceController::class, 'showOnline'])->middleware(['auth', 'verified'])->name('bank');
 
 Route::middleware('auth')->group(function () {
     /**

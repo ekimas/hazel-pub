@@ -19,12 +19,23 @@ class InvoiceController extends Controller
         $this->invoiceRepository = $invoiceRepository;
     }
 
-    public function show(): \Inertia\Response
+    public function showOffline(): \Inertia\Response
     {
-        $invoices = $this->invoiceRepository->all();
+        $invoices = $this->invoiceRepository->all(false);
 
         return Inertia::render('Dashboard', [
-            'invoices' => $invoices
+            'invoices' => $invoices,
+            'online' => 'false'
+        ]);
+    }
+
+    public function showOnline(): \Inertia\Response
+    {
+        $invoices = $this->invoiceRepository->all(true);
+
+        return Inertia::render('Dashboard', [
+            'invoices' => $invoices,
+            'online' => 'true'
         ]);
     }
 
@@ -53,17 +64,19 @@ class InvoiceController extends Controller
             'delegation' => $validatedData['delegation'],
             'accommodation' => $validatedData['accommodation'],
             'salary' => $validatedData['salary'],
-            'online' => true,
+            'online' => $validatedData['online'],
         ]);
 
-        return Redirect::route('dashboard');
+        return $this->redirectToBook($validatedData['online']);
     }
 
     public function destroy(int $id): \Illuminate\Http\RedirectResponse
     {
+        $invoice = $this->invoiceRepository->find($id);
+
         $this->invoiceRepository->delete($id);
 
-        return Redirect::route('dashboard');
+        return $this->redirectToBook((bool) $invoice['online']);
     }
 
     public function update(InvoiceRequest $request): \Illuminate\Http\RedirectResponse
@@ -74,6 +87,15 @@ class InvoiceController extends Controller
 
         $this->invoiceRepository->update($validatedData);
 
-        return Redirect::route('dashboard');
+        return $this->redirectToBook($validatedData['online']);
+    }
+
+    private function redirectToBook(bool $online): \Illuminate\Http\RedirectResponse
+    {
+        if ($online) {
+            return Redirect::route('bank');
+        }
+
+        return Redirect::route('finances');
     }
 }
