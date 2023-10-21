@@ -19,9 +19,9 @@ class InvoiceRepository extends BaseRepository implements InvoiceRepositoryInter
         parent::__construct($model);
     }
 
-    public function all(): \Illuminate\Support\Collection
+    public function all(bool $online): \Illuminate\Support\Collection
     {
-        return $this->model->all();
+        return $this->model->all()->where('online', $online);
     }
 
     public function store(array $attributes): \Illuminate\Database\Eloquent\Model
@@ -38,5 +38,10 @@ class InvoiceRepository extends BaseRepository implements InvoiceRepositoryInter
     {
         $invoice = $this->model->find($request['id']);
         $invoice->update($request);
+    }
+
+    public function find(int $id): \Illuminate\Database\Eloquent\Model
+    {
+        return $this->model->find($id);
     }
 }
