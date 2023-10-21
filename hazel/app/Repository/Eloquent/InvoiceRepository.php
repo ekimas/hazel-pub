@@ -39,4 +39,9 @@ class InvoiceRepository extends BaseRepository implements InvoiceRepositoryInter
         $invoice = $this->model->find($request['id']);
         $invoice->update($request);
     }
+
+    public function find(int $id): \Illuminate\Database\Eloquent\Model
+    {
+        return $this->model->find($id);
+    }
 }

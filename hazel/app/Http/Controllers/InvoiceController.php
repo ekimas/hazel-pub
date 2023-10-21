@@ -72,6 +72,8 @@ class InvoiceController extends Controller
 
     public function destroy(int $id): \Illuminate\Http\RedirectResponse
     {
+        $invoice = $this->invoiceRepository->find($id);
+
         $this->invoiceRepository->delete($id);
 
         return $this->redirectToBook((bool) $invoice['online']);
