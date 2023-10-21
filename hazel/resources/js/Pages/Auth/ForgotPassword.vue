@@ -38,11 +38,11 @@ const submit = () => {
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="email" value="Email" />
 
                 <TextInput
                     id="email"
                     type="email"
+                    placeholder="Email"
                     class="mt-1 block w-full"
                     v-model="form.email"
                     required
@@ -62,3 +62,16 @@ const submit = () => {
         </div>
     </GuestLayout>
 </template>
+<style>
+    #email
+    {
+        border: 0;
+        border-radius: 0;
+        border-bottom: 2px solid #762916;
+        color: #333333;
+    }
+    #email::placeholder
+    {
+        color: #D9D9D9;
+    }
+</style>
