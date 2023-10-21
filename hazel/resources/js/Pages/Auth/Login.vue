@@ -74,7 +74,7 @@ const submit = () => {
                     <span id="login-remember-span" class="ml-2 text-sm text-gray-600">Remember me</span>
                 </label>
             </div>
-            <button class="login-button">
+            <button class="primary-button">
                     Login
             </button>
             <div class="flex items-center justify-end mt-4">
@@ -119,25 +119,6 @@ form {
 #password::placeholder
 {
     color: #D9D9D9;
-}
-.login-button
-{
-    background-color: #ffffff;
-    color: #762916;
-    border: 2px solid #762916;
-    border-radius: 5px;
-    width: 100%;
-    text-align: center;
-    margin-top: 10px;
-    padding: 5px;
-}
-.login-button:hover
-{
-    background-color: #762916;
-    color: #ffffff;
-    border: 2px solid #762916;
-    border-radius: 5px;
-    width: 100%;
 }
 .login-remember-checkbox
 {

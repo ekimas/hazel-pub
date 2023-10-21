@@ -1,3 +1,23 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.primary-button
+{
+    background-color: #ffffff;
+    color: #762916;
+    border: 2px solid #762916;
+    border-radius: 5px;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    padding: 5px;
+}
+.primary-button:hover
+{
+    background-color: #762916;
+    color: #ffffff;
+    border: 2px solid #762916;
+    border-radius: 5px;
+    width: 100%;
+}
