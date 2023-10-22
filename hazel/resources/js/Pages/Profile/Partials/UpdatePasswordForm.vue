@@ -45,11 +45,11 @@ const updatePassword = () => {
 
         <form @submit.prevent="updatePassword" class="mt-6 space-y-6">
             <div>
-                <InputLabel for="current_password" value="Current Password" />
 
                 <TextInput
                     id="current_password"
                     ref="currentPasswordInput"
+                    placeholder="Current Password"
                     v-model="form.current_password"
                     type="password"
                     class="mt-1 block w-full"
@@ -60,11 +60,11 @@ const updatePassword = () => {
             </div>
 
             <div>
-                <InputLabel for="password" value="New Password" />
 
                 <TextInput
                     id="password"
                     ref="passwordInput"
+                    placeholder="New Password"
                     v-model="form.password"
                     type="password"
                     class="mt-1 block w-full"
@@ -75,11 +75,11 @@ const updatePassword = () => {
             </div>
 
             <div>
-                <InputLabel for="password_confirmation" value="Confirm Password" />
 
                 <TextInput
                     id="password_confirmation"
                     v-model="form.password_confirmation"
+                    placeholder="Confirm Password"
                     type="password"
                     class="mt-1 block w-full"
                     autocomplete="new-password"
@@ -89,7 +89,7 @@ const updatePassword = () => {
             </div>
 
             <div class="flex items-center gap-4">
-                <PrimaryButton :disabled="form.processing">Save</PrimaryButton>
+                <button class="primary-button" :disabled="form.processing">Save</button>
 
                 <Transition
                     enter-active-class="transition ease-in-out"
@@ -103,3 +103,38 @@ const updatePassword = () => {
         </form>
     </section>
 </template>
+<style>
+    #password_confirmation
+    {
+        border: 0;
+        border-radius: 0;
+        border-bottom: 2px solid #762916;
+        color: #333333;
+    }
+    #password_confirmation::placeholder
+    {
+        color: #D9D9D9;
+    }
+    #current_password
+    {
+        border: 0;
+        border-radius: 0;
+        border-bottom: 2px solid #762916;
+        color: #333333;
+    }
+    #current_password::placeholder
+    {
+        color: #D9D9D9;
+    }
+    #password
+    {
+        border: 0;
+        border-radius: 0;
+        border-bottom: 2px solid #762916;
+        color: #333333;
+    }
+    #password::placeholder
+    {
+        color: #D9D9D9;
+    }
+</style>

@@ -86,7 +86,7 @@ const form = useForm({
             </div>
 
             <div class="flex items-center gap-4">
-                <PrimaryButton :disabled="form.processing">Save</PrimaryButton>
+                <button class="primary-button" :disabled="form.processing">Save</button>
 
                 <Transition
                     enter-active-class="transition ease-in-out"
@@ -100,3 +100,16 @@ const form = useForm({
         </form>
     </section>
 </template>
+<style>
+    #name
+    {
+        border: 0;
+        border-radius: 0;
+        border-bottom: 2px solid #762916;
+        color: #333333;
+    }
+    #name::placeholder
+    {
+        color: #D9D9D9;
+    }
+</style>
