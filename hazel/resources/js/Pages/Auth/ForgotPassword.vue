@@ -24,6 +24,8 @@ const submit = () => {
 <template>
     <GuestLayout>
         <Head title="Forgot Password" />
+        
+        <div class="forgot-password-box">
 
         <div class="mb-4 text-sm text-gray-600">
             Forgot your password? No problem. Just let us know your email address and we will email you a password reset
@@ -36,11 +38,11 @@ const submit = () => {
 
         <form @submit.prevent="submit">
             <div>
-                <InputLabel for="email" value="Email" />
 
                 <TextInput
                     id="email"
                     type="email"
+                    placeholder="Email"
                     class="mt-1 block w-full"
                     v-model="form.email"
                     required
@@ -52,10 +54,24 @@ const submit = () => {
             </div>
 
             <div class="flex items-center justify-end mt-4">
-                <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                <button class="primary-button" :disabled="form.processing">
                     Email Password Reset Link
-                </PrimaryButton>
+                </button>
             </div>
         </form>
+        </div>
     </GuestLayout>
 </template>
+<style>
+    #email
+    {
+        border: 0;
+        border-radius: 0;
+        border-bottom: 2px solid #762916;
+        color: #333333;
+    }
+    #email::placeholder
+    {
+        color: #D9D9D9;
+    }
+</style>
