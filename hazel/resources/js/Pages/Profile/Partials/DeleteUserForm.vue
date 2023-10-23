@@ -48,7 +48,7 @@ const closeModal = () => {
             </p>
         </header>
 
-        <DangerButton @click="confirmUserDeletion">Delete Account</DangerButton>
+        <button class="primary-button" @click="confirmUserDeletion">Delete Account</button>
 
         <Modal :show="confirmingUserDeletion" @close="closeModal">
             <div class="p-6">
