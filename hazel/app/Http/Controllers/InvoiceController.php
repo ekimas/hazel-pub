@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\InvoiceRequest;
 use App\Repository\InvoiceRepositoryInterface;
+use App\Services\InvoiceService;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 
@@ -14,14 +15,17 @@ class InvoiceController extends Controller
      */
     protected InvoiceRepositoryInterface $invoiceRepository;
 
-    public function __construct(InvoiceRepositoryInterface $invoiceRepository)
+    protected InvoiceService $invoiceService;
+
+    public function __construct(InvoiceRepositoryInterface $invoiceRepository, InvoiceService $invoiceService)
     {
         $this->invoiceRepository = $invoiceRepository;
+        $this->invoiceService = $invoiceService;
     }
 
     public function showOffline(): \Inertia\Response
     {
-        $invoices = $this->invoiceRepository->all(false);
+        $invoices = $this->invoiceService->getAllInvoices(false);
 
         return Inertia::render('Dashboard', [
             'invoices' => $invoices,
@@ -48,23 +52,24 @@ class InvoiceController extends Controller
             'date' => today(),
             'description' => $validatedData['description'],
             'number' => $validatedData['number'],
-            'due' => $validatedData['due'],
-            'service_percentage' => $validatedData['service_percentage'],
-            'atm' => $validatedData['atm'],
-            'grant_ko' => $validatedData['grant_ko'],
-            'grant' => $validatedData['grant'],
-            'donation' => $validatedData['donation'],
-            'own_money' => $validatedData['own_money'],
-            'carry_over' => $validatedData['carry_over'],
-            'equipment' => $validatedData['equipment'],
-            'material' => $validatedData['material'],
-            'maintenance' => $validatedData['maintenance'],
-            'service' => $validatedData['service'],
-            'transport' => $validatedData['transport'],
-            'delegation' => $validatedData['delegation'],
-            'accommodation' => $validatedData['accommodation'],
-            'salary' => $validatedData['salary'],
+            'due' => $validatedData['due'] ?? 0.0,
+            'service_percentage' => $validatedData['service_percentage'] ?? 0.0,
+            'atm' => $validatedData['atm'] ?? 0.0,
+            'grant_ko' => $validatedData['grant_ko'] ?? 0.0,
+            'grant' => $validatedData['grant'] ?? 0.0,
+            'donation' => $validatedData['donation'] ?? 0.0,
+            'own_money' => $validatedData['own_money'] ?? 0.0,
+            'carry_over' => $validatedData['carry_over'] ?? 0.0,
+            'equipment' => $validatedData['equipment'] ?? 0.0,
+            'material' => $validatedData['material'] ?? 0.0,
+            'maintenance' => $validatedData['maintenance'] ?? 0.0,
+            'service' => $validatedData['service'] ?? 0.0,
+            'transport' => $validatedData['transport'] ?? 0.0,
+            'delegation' => $validatedData['delegation'] ?? 0.0,
+            'accommodation' => $validatedData['accommodation'] ?? 0.0,
+            'salary' => $validatedData['salary'] ?? 0.0,
             'online' => $validatedData['online'],
+            'income' => $validatedData['income'],
         ]);
 
         return $this->redirectToBook($validatedData['online']);
@@ -82,7 +87,6 @@ class InvoiceController extends Controller
     public function update(InvoiceRequest $request): \Illuminate\Http\RedirectResponse
     {
         $validatedData = $request->validated();
-
         $validatedData['id'] = $request->id;
 
         $this->invoiceRepository->update($validatedData);
