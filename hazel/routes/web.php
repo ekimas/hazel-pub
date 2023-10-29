@@ -54,6 +54,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/invoice', [InvoiceController::class, 'store'])->name('invoice.store');
     Route::delete('/invoice/{invoice}', [InvoiceController::class, 'destroy'])->name('invoice.destroy');
     Route::put('/invoice/{invoice}', [InvoiceController::class, 'update'])->name('invoice.update');
+
+    /**
+     * ==============================
+     * Inventory routes
+     * ==============================
+     */
+    Route::resource('inventory', \App\Http\Controllers\InventoryController::class);
 });
 
 require __DIR__ . '/auth.php';

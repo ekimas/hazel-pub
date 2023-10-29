@@ -23,7 +23,6 @@
 </template>
 
 <script>
-import { router } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Templates/AuthenticatedLayout.vue';
 import IncomeForm from '@/Organisms/IncomeFinanceForm.vue';
 import OutcomeForm from '@/Organisms/OutcomeFinanceForm.vue';
