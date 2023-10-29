@@ -1,5 +1,5 @@
 <script setup>
-import GuestLayout from '@/Layouts/GuestLayout.vue';
+import GuestLayout from '@/Templates/GuestLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
@@ -24,7 +24,7 @@ const submit = () => {
 <template>
     <GuestLayout>
         <Head title="Forgot Password" />
-        
+
         <div class="forgot-password-box">
 
         <div class="mb-4 text-sm text-gray-600">
