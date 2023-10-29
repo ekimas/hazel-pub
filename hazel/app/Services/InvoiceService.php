@@ -40,6 +40,9 @@ class InvoiceService
 
     public function getAllInvoices(bool $online): \Illuminate\Support\Collection
     {
+        /*
+         * @TODO: refactor this method
+         */
         $invoices = $this->invoiceRepository->all($online);
         $allInvoices = $invoices->toArray();
 
