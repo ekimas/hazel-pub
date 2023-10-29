@@ -35,7 +35,7 @@ class InvoiceController extends Controller
 
     public function showOnline(): \Inertia\Response
     {
-        $invoices = $this->invoiceRepository->all(true);
+        $invoices = $this->invoiceService->getAllInvoices(true);
 
         return Inertia::render('Dashboard', [
             'invoices' => $invoices,
