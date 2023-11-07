@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\InventoryRequest;
 use App\Repository\InventoryRepositoryInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -40,9 +41,22 @@ class InventoryController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(InventoryRequest $request): RedirectResponse
     {
-        //
+        $validatedData = $request->validated();
+
+        $this->inventoryRepository->store([
+            'date' => $validatedData['date'],
+            'name' => $validatedData['name'],
+            'doc_number' => $validatedData['doc_number'],
+            'quantity' => $validatedData['quantity'],
+            'value' => $validatedData['value'],
+            'book' => $validatedData['book'],
+            'record_number' => $validatedData['record_number'],
+            'description' => $validatedData['description'],
+        ]);
+
+        return Redirect::route('inventory.index');
     }
 
     /**

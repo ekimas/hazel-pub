@@ -6,13 +6,15 @@
     <AuthenticatedLayout>
         <div class="py-12">
             <div class="mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg" style="overflow: visible">
 
                     <h2>INWENTARZ</h2>
                     <div class="p-6 text-gray-900">
                         <form @submit.prevent="submit" ref="createInventoryForm">
-                            <label for="description">Data</label>
-                            <input id="description" v-model="inventoryForm.date" />
+                            <label for="inventory-date">Data</label>
+                            <VueDatePicker id="inventory-date" v-model="inventoryForm.date" :enable-time-picker="false"
+                                           :multi-calendars="{ count: 3 }"
+                                           :start-date="startDate" focus-start-date auto-apply></VueDatePicker>
                             <label for="number">Nazwa</label>
                             <input id="number" v-model="inventoryForm.name" />
                             <label for="due">Numer faktury</label>
@@ -40,12 +42,14 @@
 <script>
 import AuthenticatedLayout from '@/Templates/AuthenticatedLayout.vue';
 import {Head, router} from '@inertiajs/vue3';
+import VueDatePicker from '@vuepic/vue-datepicker';
 
 export default {
     name: "Inventory",
     components: {
         AuthenticatedLayout,
-        Head
+        Head,
+        VueDatePicker
     },
     data() {
         return {
@@ -59,6 +63,15 @@ export default {
                 record_number: null,
                 description: null
             }
+        }
+    },
+    setup() {
+        const today = new Date();
+        const prevMonth = new Date();
+        prevMonth.setMonth(today.getMonth() - 1);
+
+        return {
+            startDate: prevMonth
         }
     },
     methods: {
