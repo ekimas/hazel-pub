@@ -18,7 +18,7 @@
                 </tr>
                 </thead>
             </table>
-            <form @submit.prevent="updateInvoice(invoice.id, invoice)" v-for="invoice in invoices.incomeInvoices">
+            <form @submit.prevent="updateInvoice(invoice.id, invoice)" v-for="invoice in invoices">
                 <input :value="invoice.description" @input="event => invoiceForm.description = event.target.value" />
                 <input :value="invoice.number" @input="event => invoiceForm.number = event.target.value" />
                 <input :value="invoice.due" @input="event => invoiceForm.due = event.target.value" />
