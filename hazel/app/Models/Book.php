@@ -19,9 +19,9 @@ class Book extends Model
     /**
      * Get all the users for the book.
      */
-    public function users(): MorphToMany
+    public function users(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
-        return $this->morphToMany(User::class, 'users_books');
+        return $this->belongsToMany(User::class);
     }
 
     /**
