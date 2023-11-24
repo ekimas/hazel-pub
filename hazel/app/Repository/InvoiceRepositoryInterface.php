@@ -16,4 +16,6 @@ interface InvoiceRepositoryInterface
     public function update($request);
 
     public function find(int $id): Model;
+
+    public function getInvoicesInBook($bookId);
 }

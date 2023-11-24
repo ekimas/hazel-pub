@@ -44,4 +44,9 @@ class InvoiceRepository extends BaseRepository implements InvoiceRepositoryInter
     {
         return $this->model->find($id);
     }
+
+    public function getInvoicesInBook($bookId)
+    {
+        return $this->model->where('book_id', $bookId)->get();
+    }
 }

@@ -4,44 +4,24 @@
     </Head>
 
     <AuthenticatedLayout>
-        <div class="py-12">
-            <div class="mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-
-                    <income-form :online="false"/>
-
-                    <outcome-form :online="false"/>
-
-                    <income-list :invoices="invoices"/>
-
-                    <outcome-list :invoices="invoices"/>
-
-                </div>
-            </div>
-        </div>
+        <main-content :offline-book="offlineBook" :online-book="onlineBook"/>
     </AuthenticatedLayout>
 </template>
 
 <script>
 import AuthenticatedLayout from '@/Templates/AuthenticatedLayout.vue';
-import IncomeForm from '@/Organisms/IncomeFinanceForm.vue';
-import OutcomeForm from '@/Organisms/OutcomeFinanceForm.vue';
-import IncomeList from '@/Organisms/IncomeFinanceList.vue';
-import OutcomeList from '@/Organisms/OutcomeFinanceList.vue';
+import MainContent from '@/Organisms/MainContent.vue';
 import { Head } from '@inertiajs/vue3';
 
 export default {
-    name: "Finance",
+    name: "Dashboard",
     props: {
-        invoices: Array,
-        online: Boolean
+        offlineBook: Array,
+        onlineBook: Array
     },
     components: {
         AuthenticatedLayout,
-        IncomeForm,
-        OutcomeForm,
-        IncomeList,
-        OutcomeList,
+        MainContent,
         Head
     }
 }

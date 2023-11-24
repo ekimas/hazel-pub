@@ -30,10 +30,25 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $books = [];
+
+        if (auth()->check() && $request->user() !== null) {
+            $books = $request->user()->books()->get();
+            $bookId = (int) $request->bookId ?? 0;
+
+            if ($bookId !== 0) {
+                $activeBook = $books->find($bookId);
+                $activeBookKey = $books->search($activeBook);
+                $books->forget($activeBookKey);
+                $books->prepend($activeBook);
+            }
+        }
+
         return array_merge(parent::share($request), [
             'auth' => [
                 'user' => $request->user(),
             ],
+            'books' => $books,
             'ziggy' => function () use ($request) {
                 return array_merge((new Ziggy)->toArray(), [
                     'location' => $request->url(),
