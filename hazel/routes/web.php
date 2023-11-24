@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BookController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InvoiceController;
 use Illuminate\Support\Facades\Route;
@@ -27,15 +28,6 @@ Route::get('/', function () {
     ]);
 });
 
-/**
- * ==============================
- * Routes with checking auth
- * ==============================
- */
-
-Route::get('/finances', [InvoiceController::class, 'showOffline'])->middleware(['auth', 'verified'])->name('finances');
-Route::get('/bank', [InvoiceController::class, 'showOnline'])->middleware(['auth', 'verified'])->name('bank');
-
 Route::middleware('auth')->group(function () {
     /**
      * ==============================
@@ -54,6 +46,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/invoice', [InvoiceController::class, 'store'])->name('invoice.store');
     Route::delete('/invoice/{invoice}', [InvoiceController::class, 'destroy'])->name('invoice.destroy');
     Route::put('/invoice/{invoice}', [InvoiceController::class, 'update'])->name('invoice.update');
+
+    /**
+     * ==============================
+     * Book routes
+     * ==============================
+     */
+    Route::get('/book/{bookId?}', [BookController::class, 'show'])->name('book.show');
 });
 
 require __DIR__ . '/auth.php';
