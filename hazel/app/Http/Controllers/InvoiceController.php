@@ -6,7 +6,6 @@ use App\Http\Requests\InvoiceRequest;
 use App\Repository\InvoiceRepositoryInterface;
 use App\Services\InvoiceService;
 use Illuminate\Support\Facades\Redirect;
-use Inertia\Inertia;
 
 class InvoiceController extends Controller
 {
@@ -23,32 +22,13 @@ class InvoiceController extends Controller
         $this->invoiceService = $invoiceService;
     }
 
-    public function showOffline(): \Inertia\Response
-    {
-        $invoices = $this->invoiceService->getAllInvoices(false);
-
-        return Inertia::render('Dashboard', [
-            'invoices' => $invoices,
-            'online' => 'false'
-        ]);
-    }
-
-    public function showOnline(): \Inertia\Response
-    {
-        $invoices = $this->invoiceService->getAllInvoices(true);
-
-        return Inertia::render('Dashboard', [
-            'invoices' => $invoices,
-            'online' => 'true'
-        ]);
-    }
-
-    public function store(InvoiceRequest $request): \Illuminate\Http\RedirectResponse
+    public function store(InvoiceRequest $request): \Symfony\Component\HttpFoundation\Response
     {
         $validatedData = $request->validated();
+        $bookId = session('bookId');
 
         $this->invoiceRepository->store([
-            'book_id' => 1,
+            'book_id' => $bookId,
             'date' => today(),
             'description' => $validatedData['description'],
             'number' => $validatedData['number'],
@@ -72,34 +52,26 @@ class InvoiceController extends Controller
             'income' => $validatedData['income'],
         ]);
 
-        return $this->redirectToBook($validatedData['online']);
+        return Redirect::route('book.show', ['bookId' => $bookId]);
     }
 
     public function destroy(int $id): \Illuminate\Http\RedirectResponse
     {
-        $invoice = $this->invoiceRepository->find($id);
+        $bookId = session('bookId');
 
         $this->invoiceRepository->delete($id);
 
-        return $this->redirectToBook((bool) $invoice['online']);
+        return Redirect::route('book.show', ['bookId' => $bookId]);
     }
 
     public function update(InvoiceRequest $request): \Illuminate\Http\RedirectResponse
     {
         $validatedData = $request->validated();
         $validatedData['id'] = $request->id;
+        $bookId = session('bookId');
 
         $this->invoiceRepository->update($validatedData);
 
-        return $this->redirectToBook($validatedData['online']);
-    }
-
-    private function redirectToBook(bool $online): \Illuminate\Http\RedirectResponse
-    {
-        if ($online) {
-            return Redirect::route('bank');
-        }
-
-        return Redirect::route('finances');
+        return Redirect::route('book.show', ['bookId' => $bookId]);
     }
 }
