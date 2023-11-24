@@ -23,9 +23,11 @@ class BookController extends Controller
             $bookId = $books->first()->id;
         }
 
+        session(['bookId' => $bookId]);
+
         $invoices = $this->invoiceService->getInvoicesInBook($bookId);
 
-        return Inertia::render('Dashboard2', [
+        return Inertia::render('Dashboard', [
             'offlineBook' => $invoices['offlineBook'],
             'onlineBook' => $invoices['onlineBook'],
         ]);
