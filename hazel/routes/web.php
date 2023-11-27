@@ -22,10 +22,14 @@ use Inertia\Inertia;
  * ==============================
  */
 Route::get('/', function () {
-    return Inertia::render('Auth/Login', [
-        'canResetPassword' => Route::has('password.request'),
-        'status' => session('status'),
-    ]);
+    if (Auth::check()) {
+        return redirect()->route('book.show');
+    } else {
+        return Inertia::render('Auth/Login', [
+            'canResetPassword' => Route::has('password.request'),
+            'status' => session('status'),
+        ]);
+    }
 });
 
 Route::middleware('auth')->group(function () {
@@ -53,6 +57,10 @@ Route::middleware('auth')->group(function () {
      * ==============================
      */
     Route::get('/book/{bookId?}', [BookController::class, 'show'])->name('book.show');
+    Route::get('/books', [BookController::class, 'list'])->name('book.list');
+    Route::post('/book', [BookController::class, 'store'])->name('book.store');
+    Route::delete('/book/{id}', [BookController::class, 'destroy'])->name('book.destroy');
+    Route::get('/book/{id}/activate', [BookController::class, 'activate'])->name('book.activate');
 
     /**
      * ==============================

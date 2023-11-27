@@ -7,7 +7,7 @@
                     class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150"
                 >
 
-                    {{ books[0].name }}
+                    {{ booksToSelect[0].name }}
 
                     <svg
                         class="ml-2 -mr-0.5 h-4 w-4"
@@ -25,7 +25,7 @@
             </span>
         </template>
 
-        <template #content v-for="(book, index) in books">
+        <template #content v-for="(book, index) in booksToSelect">
             <DropdownLink v-if="index !== 0" :href="route('book.show', book.id)"> {{ book.name }} </DropdownLink>
         </template>
     </Dropdown>
@@ -38,17 +38,17 @@ import { usePage } from "@inertiajs/vue3";
 
 export default {
     name: 'BookSelect',
-    props: ['books'],
+    props: ['booksToSelect'],
     components: {
         Dropdown,
         DropdownLink
     },
     setup() {
         const page = usePage()
-        const books = computed(() => page.props.books)
+        const booksToSelect = computed(() => page.props.booksToSelect)
 
         return {
-            books
+            booksToSelect
         }
     }
 }
