@@ -61,6 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/books', [BookController::class, 'list'])->name('book.list');
     Route::post('/book', [BookController::class, 'store'])->name('book.store');
     Route::delete('/book/{id}', [BookController::class, 'destroy'])->name('book.destroy');
+    Route::get('/book/{id}/activate', [BookController::class, 'activate'])->name('book.activate');
 });
 
 require __DIR__ . '/auth.php';
