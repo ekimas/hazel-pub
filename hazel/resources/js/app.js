@@ -18,6 +18,12 @@ createInertiaApp({
             history: createWebHistory(),
             routes: [
                 {
+                    path: '/',
+                    name: 'home',
+                    props: true,
+                    redirect: {name: 'financeOutcome'},
+                },
+                {
                     // main content element
                     path: '/book',
                     name: 'book',
