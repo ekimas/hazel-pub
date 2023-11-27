@@ -33,22 +33,16 @@ class HandleInertiaRequests extends Middleware
         $books = [];
 
         if (auth()->check() && $request->user() !== null) {
-            $books = $request->user()->books()->get();
-            $bookId = (int) $request->bookId ?? 0;
+            $bookService = new \App\Services\BookService();
 
-            if ($bookId !== 0) {
-                $activeBook = $books->find($bookId);
-                $activeBookKey = $books->search($activeBook);
-                $books->forget($activeBookKey);
-                $books->prepend($activeBook);
-            }
+            $books = $bookService->getBooks($request);
         }
 
         return array_merge(parent::share($request), [
             'auth' => [
                 'user' => $request->user(),
             ],
-            'books' => $books,
+            'booksToSelect' => $books,
             'ziggy' => function () use ($request) {
                 return array_merge((new Ziggy)->toArray(), [
                     'location' => $request->url(),
