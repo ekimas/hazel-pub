@@ -11,4 +11,6 @@ interface BookRepositoryInterface
     public function store(array $attributes): Model;
 
     public function destroy(int $id);
+
+    public function activate(int $id);
 }

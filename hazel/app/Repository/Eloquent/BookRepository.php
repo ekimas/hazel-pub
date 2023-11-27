@@ -44,4 +44,12 @@ class BookRepository extends BaseRepository implements BookRepositoryInterface
     {
         $this->model->destroy($id);
     }
+
+    public function activate(int $id)
+    {
+        $book = $this->model->where('id', $id);
+        $active = (bool) $book->first()->active;
+
+        $this->model->where('id', $id)->update(['active' => !$active]);
+    }
 }
