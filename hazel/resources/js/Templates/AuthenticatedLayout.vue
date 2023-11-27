@@ -43,10 +43,13 @@ const showingNavigationDropdown = ref(false);
 <!--                                    Raporty-->
 <!--                                </NavLink>-->
 <!--                            </div>-->
+<!--                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">-->
+<!--                                <NavLink :href="route('book.list')" :active="route().current('book.list')">-->
+<!--                                    Zarządzaj książkami-->
+<!--                                </NavLink>-->
+<!--                            </div>-->
                             <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                                <NavLink :href="route('book.list')" :active="route().current('book.list')">
-                                    Zarządzaj książkami
-                                </NavLink>
+                                <router-link :to="{ name: 'bookManagement' }">Zarządzaj książkami</router-link>
                             </div>
                         </div>
 
