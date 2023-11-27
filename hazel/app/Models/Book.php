@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Book extends Model
 {
+    public $timestamps = false;
+
     /**
      * @var array<string, bool>
      */
