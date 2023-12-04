@@ -32,7 +32,7 @@
 import { router } from '@inertiajs/vue3';
 
 export default {
-    name: 'IncomeForm',
+    name: 'OutcomeForm',
     props: ['online'],
     data() {
         return {

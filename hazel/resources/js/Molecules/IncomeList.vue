@@ -18,7 +18,7 @@
                 </tr>
                 </thead>
             </table>
-            <form @submit.prevent="updateInvoice(invoice.id, invoice)" v-for="invoice in invoices.incomeInvoices">
+            <form @submit.prevent="updateInvoice(invoice.id, invoice)" v-for="invoice in inInvoices">
                 <input :value="invoice.description" @input="event => invoiceForm.description = event.target.value" />
                 <input :value="invoice.number" @input="event => invoiceForm.number = event.target.value" />
                 <input :value="invoice.due" @input="event => invoiceForm.due = event.target.value" />
@@ -42,17 +42,19 @@
 import {router} from "@inertiajs/vue3";
 
 export default {
-    name: 'IncomeFinanceList',
-    props: ['invoices'],
+    name: 'IncomeList',
+    props: ['inInvoices', 'finance'],
     data() {
         return {
             invoiceForm: {},
+            finance: this.finance,
         }
     },
     methods: {
         deleteInvoice(id) {
             router.delete(`/invoice/${id}`, {
                 onBefore: () => confirm('Are you sure you want to delete this invoice?'),
+                finance: this.finance,
             })
         },
         updateInvoice(id, invoice) {
