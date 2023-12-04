@@ -5,18 +5,20 @@ import NavLink from '@/Components/NavLink.vue';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink.vue';
 import AppHeader from '@/Organisms/AppHeader.vue';
 import { Link } from '@inertiajs/vue3';
+import FirstBookLogo from '@/Components/FirstBookIcon.vue';
+import SecondBookLogo from '@/Components/SecondBookIcon.vue';
 
 const showingNavigationDropdown = ref(false);
 </script>
 
 <template>
     <div>
-        <div class="min-h-screen bg-gray-100 flex w-100">
-            <nav class="bg-white border-b border-gray-100">
+        <div class="authenticated-layout-box">
+            <nav class="nav-box">
                 <!-- Primary Navigation Menu -->
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="nav-box-content">
                     <div class="flex justify-between h-16">
-                        <div class="flex">
+                        <div class="nav-box-content-flex">
                             <!-- Logo -->
                             <div class="shrink-0 flex items-center">
                                 <router-link :to="{ name: 'book' }">
@@ -128,3 +130,47 @@ const showingNavigationDropdown = ref(false);
         </div>
     </div>
 </template>
+<style>
+.nav-box-content-link-area {
+    display: flex;
+    flex-direction: row;
+    margin-top: 2vh;
+    align-content: center;
+    align-items: center;
+    width: 100%;
+}
+.nav-box-content-link-icon {
+    margin-right: .5vw;
+    width: 30px;
+    height: 30px;
+}
+.nav-box {
+    padding-left: 2vw;
+    padding-right: 2vw;
+    background-color: #538F87;
+    width: 15vw;
+    align-items: center;
+}
+.nav-box-content {
+    width: 15w;
+    display: flex;
+    flex-direction: column;
+}
+.nav-box-content-flex {
+    width: 15vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.authenticated-layout-box{
+    display: flex;
+}
+.nav-box-content-link
+{
+    font-size: 14px;
+    color: #F5F5F5;
+}
+.nav-box-application-logo {
+    margin-bottom: 15vh;
+}
+</style>
