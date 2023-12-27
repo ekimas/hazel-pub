@@ -19,11 +19,11 @@ const showingNavigationDropdown = ref(false);
                         <div class="flex">
                             <!-- Logo -->
                             <div class="shrink-0 flex items-center">
-                                <router-link :to="{ name: 'book' }">
+                                <Link :href="route('book.show')">
                                     <ApplicationLogo
                                         class="block h-9 w-auto fill-current text-gray-800"
                                     />
-                                </router-link>
+                                </Link>
                             </div>
 
                             <!-- Navigation Links -->
@@ -34,20 +34,11 @@ const showingNavigationDropdown = ref(false);
                                 <router-link to="/bank">ks bank.</router-link>
                             </div>
                             <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                                <NavLink :href="route('inventory.index')" :active="route().current('inventory.index')">
-                                    Książka inwentarzowa
-                                </NavLink>
+                                <router-link to="/inventory">ks inwentarzowa</router-link>
                             </div>
-<!--                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">-->
-<!--                                <NavLink :href="route('dashboard')" :active="route().current('dashboard')">-->
-<!--                                    Raporty-->
-<!--                                </NavLink>-->
-<!--                            </div>-->
-<!--                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">-->
-<!--                                <NavLink :href="route('book.list')" :active="route().current('book.list')">-->
-<!--                                    Zarządzaj książkami-->
-<!--                                </NavLink>-->
-<!--                            </div>-->
+                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                                <router-link to="/reports">Raporty</router-link>
+                            </div>
                             <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
                                 <router-link :to="{ name: 'bookManagement' }">Zarządzaj książkami</router-link>
                             </div>
