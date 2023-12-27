@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Repository\BookRepositoryInterface;
+use App\Repository\InventoryRepositoryInterface;
 use App\Services\InvoiceService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -13,10 +14,13 @@ class BookController extends Controller
 
     private BookRepositoryInterface $bookRepository;
 
-    public function __construct(InvoiceService $invoiceService, BookRepositoryInterface $bookRepository)
+    private InventoryRepositoryInterface $inventoryRepository;
+
+    public function __construct(InvoiceService $invoiceService, BookRepositoryInterface $bookRepository, InventoryRepositoryInterface $inventoryRepository)
     {
         $this->invoiceService = $invoiceService;
         $this->bookRepository = $bookRepository;
+        $this->inventoryRepository = $inventoryRepository;
     }
 
     public function show(Request $request, int $bookId = 0): \Inertia\Response
@@ -30,10 +34,12 @@ class BookController extends Controller
         session(['bookId' => $bookId]);
 
         $invoices = $this->invoiceService->getInvoicesInBook($bookId);
+        $inventory = $this->inventoryRepository->getInventoryInBook($bookId);
 
         return Inertia::render('Dashboard', [
             'offlineBook' => $invoices['offlineBook'],
             'onlineBook' => $invoices['onlineBook'],
+            'inventory' => $inventory,
         ]);
     }
 

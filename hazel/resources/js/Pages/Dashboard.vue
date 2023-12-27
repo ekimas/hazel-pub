@@ -4,7 +4,7 @@
     </Head>
 
     <AuthenticatedLayout>
-        <main-content :offline-book="offlineBook" :online-book="onlineBook"/>
+        <main-content :offline-book="offlineBook" :online-book="onlineBook" :inventory="inventory"/>
     </AuthenticatedLayout>
 </template>
 
@@ -17,7 +17,8 @@ export default {
     name: "Dashboard",
     props: {
         offlineBook: Array,
-        onlineBook: Array
+        onlineBook: Array,
+        inventory: Array
     },
     components: {
         AuthenticatedLayout,

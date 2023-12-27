@@ -1,9 +1,9 @@
 <?php
 
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InvoiceController;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -62,6 +62,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/book', [BookController::class, 'store'])->name('book.store');
     Route::delete('/book/{id}', [BookController::class, 'destroy'])->name('book.destroy');
     Route::get('/book/{id}/activate', [BookController::class, 'activate'])->name('book.activate');
+
+    /**
+     * ==============================
+     * Inventory routes
+     * ==============================
+     */
+    //Route::resource('inventory', \App\Http\Controllers\InventoryController::class);
+    Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
+    Route::delete('/inventory/{id}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
 });
 
 require __DIR__ . '/auth.php';
