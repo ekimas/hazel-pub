@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Repository\BookRepositoryInterface;
 use App\Repository\InventoryRepositoryInterface;
 use App\Services\InvoiceService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -72,5 +73,39 @@ class BookController extends Controller
         $this->bookRepository->destroy($id);
 
         return redirect()->route('book.list');
+    }
+
+    /**
+     * @throws \Exception
+     */
+    public function generate(Request $request): \Symfony\Component\HttpFoundation\Response
+    {
+        $request->validate([
+            'year' => 'required',
+            'checked' => 'required',
+        ]);
+
+        switch ((int) $request->checked) {
+            // finance
+            case 0:
+                $invoices = $this->invoiceService->generate($request->year, true);
+                $name = 'finance_' . $request->year . '_' . session('bookId');
+                break;
+            case 1:
+                $invoices = $this->invoiceService->generate($request->year, false);
+                $name = 'inventory_' . $request->year . '_' . session('bookId');
+                break;
+//                case 'inventory':
+//                    $invoices = $this->inventoryRepository->getInventoryInBook(session('bookId'));
+//                    break;
+        }
+
+        $pdf = PDF::loadView('pdf.pdf', ['invoices' => $invoices]);
+        return $pdf->download($name . '.pdf');
+    }
+
+    public function pdf(Request $request): \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Foundation\Application
+    {
+        return view('pdf.pdf', ['invoices' => $this->invoiceService->generate('2023', true)]);
     }
 }
