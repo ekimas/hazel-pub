@@ -11,5 +11,15 @@ class Inventory extends Model
 
     public $timestamps = false;
 
-
+    protected $fillable = [
+        'date',
+        'name',
+        'doc_number',
+        'quantity',
+        'value',
+        'book',
+        'record_number',
+        'description',
+        'financial_book'
+    ];
 }
