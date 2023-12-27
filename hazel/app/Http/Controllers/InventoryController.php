@@ -44,6 +44,9 @@ class InventoryController extends Controller
     public function store(InventoryRequest $request): RedirectResponse
     {
         $validatedData = $request->validated();
+        $validatedData['date'] = date('Y-m-d', strtotime($validatedData['date']));
+
+        $bookId = session('bookId');
 
         $this->inventoryRepository->store([
             'date' => $validatedData['date'],
@@ -51,12 +54,13 @@ class InventoryController extends Controller
             'doc_number' => $validatedData['doc_number'],
             'quantity' => $validatedData['quantity'],
             'value' => $validatedData['value'],
-            'book' => $validatedData['book'],
+            'book' => $bookId,
             'record_number' => $validatedData['record_number'],
             'description' => $validatedData['description'],
+            'financial_book' => $validatedData['financial_book'],
         ]);
 
-        return Redirect::route('inventory.index');
+        return Redirect::route('book.show', ['bookId' => $bookId]);
     }
 
     /**
@@ -91,7 +95,8 @@ class InventoryController extends Controller
     public function destroy(int $id): RedirectResponse
     {
         $this->inventoryRepository->delete($id);
+        $bookId = session('bookId');
 
-        return Redirect::route('inventory.index');
+        return Redirect::route('book.show', ['bookId' => $bookId]);
     }
 }
