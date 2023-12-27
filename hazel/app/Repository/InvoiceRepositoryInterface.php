@@ -18,4 +18,6 @@ interface InvoiceRepositoryInterface
     public function find(int $id): Model;
 
     public function getInvoicesInBook($bookId);
+
+    public function getInvoicesInBookByYear($bookId, $year, $isOnline);
 }

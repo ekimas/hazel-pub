@@ -49,4 +49,13 @@ class InvoiceRepository extends BaseRepository implements InvoiceRepositoryInter
     {
         return $this->model->where('book_id', $bookId)->get();
     }
+
+    public function getInvoicesInBookByYear($bookId, $year, $isOnline)
+    {
+        return $this->model
+            ->where('book_id', $bookId)
+            ->where('online', $isOnline)
+            ->whereYear('date', $year)
+            ->orderBy('date', 'asc')->get();
+    }
 }
