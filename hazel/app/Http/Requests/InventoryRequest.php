@@ -22,16 +22,16 @@ class InventoryRequest extends FormRequest
      *
      * @return array
      */
-    #[ArrayShape([
-        'date' => "string[]",
-        'name' => "string[]",
-        'doc_number' => "string[]",
-        'quantity' => "string[]",
-        'value' => "string[]",
-        'book' => "string[]",
-        'record_number' => "string[]",
-        'description' => "string[]"
-    ])] public function rules(): array
+     #[ArrayShape([
+         'date' => "string[]",
+         'name' => "string[]",
+         'doc_number' => "string[]",
+         'quantity' => "string[]",
+         'value' => "string[]",
+         'record_number' => "string[]",
+         'description' => "string[]",
+         'financial_book' => "array"
+     ])] public function rules(): array
     {
         return [
             'date' => ['required', 'date'],
@@ -39,9 +39,9 @@ class InventoryRequest extends FormRequest
             'doc_number' => ['required', 'string'],
             'quantity' => ['required', 'integer'],
             'value' => ['required', 'numeric'],
-            'book' => ['required', 'integer', Rule::in([0, 1])],
             'record_number' => ['required', 'string'],
             'description' => ['required', 'string'],
+            'financial_book' => ['required', 'integer', Rule::in([0, 1])], //bank or financial
         ];
     }
 }
