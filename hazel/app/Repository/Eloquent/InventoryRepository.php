@@ -40,4 +40,9 @@ class InventoryRepository extends BaseRepository implements InventoryRepositoryI
     {
         // TODO: Implement find() method.
     }
+
+    public function getInventoryInBook($bookId)
+    {
+        return $this->model->where('book', $bookId)->get();
+    }
 }
