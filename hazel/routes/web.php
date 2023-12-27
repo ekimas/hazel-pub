@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InvoiceController;
 use Illuminate\Support\Facades\Route;
@@ -67,7 +68,9 @@ Route::middleware('auth')->group(function () {
      * Inventory routes
      * ==============================
      */
-    Route::resource('inventory', \App\Http\Controllers\InventoryController::class);
+    //Route::resource('inventory', \App\Http\Controllers\InventoryController::class);
+    Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
+    Route::delete('/inventory/{id}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
 });
 
 require __DIR__ . '/auth.php';
