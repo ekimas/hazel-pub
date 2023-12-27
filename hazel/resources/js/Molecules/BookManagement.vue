@@ -75,7 +75,7 @@ export default {
             })
         },
         async toggle(id) {
-            axios.get('/book/' + id + '/activate')
+            axios.get('/api/book/' + id + '/activate')
                 .catch(error => {
                     console.log(error);
                 });
