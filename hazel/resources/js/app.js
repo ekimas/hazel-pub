@@ -31,6 +31,20 @@ createInertiaApp({
                     props: true,
                 },
                 {
+                    // inventory
+                    path: '/inventory',
+                    name: 'inventory',
+                    component: () => import('./Organisms/Inventory.vue'),
+                    props: true,
+                },
+                {
+                    // reports
+                    path: '/reports',
+                    name: 'reports',
+                    component: () => import('./Organisms/Reports.vue'),
+                    props: true,
+                },
+                {
                     // main content element
                     path: '/book',
                     name: 'book',
