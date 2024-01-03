@@ -24,8 +24,15 @@ createInertiaApp({
                     redirect: {name: 'financeOutcome'},
                 },
                 {
+                    // usersManagement
+                    path: '/users',
+                    name: 'usersManagement',
+                    component: () => import('./Molecules/UsersManagement.vue'),
+                    props: true,
+                },
+                {
                     // booksManagement
-                    path: '/books',
+                    path: '/books-dashboard',
                     name: 'bookManagement',
                     component: () => import('./Molecules/BookManagement.vue'),
                     props: true,
