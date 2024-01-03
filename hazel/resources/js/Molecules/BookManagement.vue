@@ -10,13 +10,11 @@
         <tr>
             <th>Id</th>
             <th>Nazwa</th>
-            <th>Aktywna</th>
             <th>Użytkownicy</th>
         </tr>
         <tr v-for="book in books">
             <td>{{ book.id }}</td>
             <td>{{ book.name }}</td>
-            <td>{{ book.active }}</td>
             <td>
                 <Switch
                 :checked="book.active"
@@ -55,23 +53,34 @@ export default {
         }
     },
     created() {
-        axios.get('/books')
-            .then(response => {
-                console.log('mounted');
-                console.log(response.data);
-                this.books = response.data;
-            })
-            .catch(error => {
-                console.log(error);
-            });
+        this.getBooks();
     },
     methods: {
+        getBooks() {
+            axios.get('/books')
+                .then(response => {
+                    this.books = response.data;
+                    this.bookName = '';
+                })
+                .catch(error => {
+                    console.log(error);
+                });
+        },
         submit() {
-            router.post('/book', {name: this.bookName})
+            router.post('/book',
+                {name: this.bookName},
+                {
+                    onSuccess: () => {
+                        this.getBooks()
+                    }
+                })
         },
         deleteBook(id) {
             router.delete(`/book/${id}`, {
-                onBefore: () => confirm('Are you sure you want to delete this book?')
+                onBefore: () => confirm('Are you sure you want to delete this book?'),
+                onSuccess: () => {
+                    this.getBooks()
+                }
             })
         },
         async toggle(id) {
