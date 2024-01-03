@@ -44,12 +44,12 @@ class BookController extends Controller
         ]);
     }
 
-    public function list(): array
+    public function list(?bool $onlyActive = false): array
     {
-        return $this->bookRepository->allBooksWithUsers();
+        return $this->bookRepository->allBooksWithUsers($onlyActive);
     }
 
-    public function store(Request $request): \Illuminate\Http\RedirectResponse
+    public function store(Request $request): void
     {
         $request->validate([
             'name' => 'required|string|max:255',
