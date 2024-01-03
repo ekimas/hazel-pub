@@ -18,10 +18,15 @@ class BookRepository extends BaseRepository implements BookRepositoryInterface
         parent::__construct($model);
     }
 
-    public function allBooksWithUsers(): array
+    public function allBooksWithUsers($onlyActive): array
     {
         $booksWithUsers = [];
-        $books = $this->model->all();
+
+        if ($onlyActive) {
+            $books = $this->model->where('active', 1)->get();
+        } else {
+            $books = $this->model->all();
+        }
 
         foreach ($books as $book) {
             $booksWithUsers[] = [
