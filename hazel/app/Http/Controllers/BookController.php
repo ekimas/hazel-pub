@@ -29,7 +29,7 @@ class BookController extends Controller
         $books = $request->user()->books()->get();
 
         if ($bookId === 0) {
-            $bookId = $books->first()->id;
+            $bookId = $books->first()->id ?? 0;
         }
 
         session(['bookId' => $bookId]);
@@ -44,12 +44,12 @@ class BookController extends Controller
         ]);
     }
 
-    public function list(): array
+    public function list(?bool $onlyActive = false): array
     {
-        return $this->bookRepository->allBooksWithUsers();
+        return $this->bookRepository->allBooksWithUsers($onlyActive);
     }
 
-    public function store(Request $request): \Illuminate\Http\RedirectResponse
+    public function store(Request $request): void
     {
         $request->validate([
             'name' => 'required|string|max:255',
@@ -59,8 +59,6 @@ class BookController extends Controller
             'name' => $request->name,
             'active' => false,
         ]);
-
-        return redirect()->route('book.list');
     }
 
     public function activate(int $id): void
@@ -72,7 +70,7 @@ class BookController extends Controller
     {
         $this->bookRepository->destroy($id);
 
-        return redirect()->route('book.list');
+        return redirect()->route('book.show');
     }
 
     /**
