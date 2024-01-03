@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 interface BookRepositoryInterface
 {
-    public function allBooksWithUsers(): array;
+    public function allBooksWithUsers($onlyActive): array;
 
     public function store(array $attributes): Model;
 

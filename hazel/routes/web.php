@@ -4,6 +4,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -23,7 +24,7 @@ use Inertia\Inertia;
  * ==============================
  */
 Route::get('/', function () {
-    if (Auth::check()) {
+    if ((new App\Services\LoginService)->authenticated()) {
         return redirect()->route('book.show');
     } else {
         return Inertia::render('Auth/Login', [
@@ -58,7 +59,7 @@ Route::middleware('auth')->group(function () {
      * ==============================
      */
     Route::get('/book/{bookId?}', [BookController::class, 'show'])->name('book.show');
-    Route::get('/books', [BookController::class, 'list'])->name('book.list');
+    Route::get('/books/{onlyActive?}', [BookController::class, 'list'])->name('book.list');
     Route::post('/book', [BookController::class, 'store'])->name('book.store');
     Route::delete('/book/{id}', [BookController::class, 'destroy'])->name('book.destroy');
     Route::get('/book/{id}/activate', [BookController::class, 'activate'])->name('book.activate');
@@ -71,6 +72,22 @@ Route::middleware('auth')->group(function () {
     //Route::resource('inventory', \App\Http\Controllers\InventoryController::class);
     Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
     Route::delete('/inventory/{id}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
+
+    /**
+     * ==============================
+     * Users routes
+     * ==============================
+     */
+    Route::get('/users', [UserController::class, 'list'])->name('users.list');
+    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('/users/{id}/activate', [UserController::class, 'activate'])->name('users.activate');
+
+    /**
+     * ==============================
+     * Book_user routes
+     * ==============================
+     */
+    Route::post('/user/book', [UserController::class, 'assignBook'])->name('user.assign');
 });
 
 require __DIR__ . '/auth.php';

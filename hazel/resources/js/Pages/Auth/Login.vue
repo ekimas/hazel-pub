@@ -86,8 +86,18 @@ const submit = () => {
                 >
                     Forgot your password?
                 </Link>
-
-
+            </div>
+            <div class="flex items-center justify-end mt-4">
+                <Link
+                    :href="route('register')"
+                    id="login-forgot-password-link"
+                    class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                >
+                    Register
+                </Link>
+            </div>
+            <div class="mt-4">
+                <InputError class="mt-2" :message="form.errors.active" />
             </div>
         </div>
         </form>
