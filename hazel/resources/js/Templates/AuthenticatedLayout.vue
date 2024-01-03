@@ -44,6 +44,9 @@ const showingNavigationDropdown = ref(false);
                             <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
                                 <router-link :to="{ name: 'bookManagement' }">Zarządzaj książkami</router-link>
                             </div>
+                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                                <router-link :to="{ name: 'usersManagement' }">Użytkownicy</router-link>
+                            </div>
                         </div>
 
                         <!-- Hamburger -->
