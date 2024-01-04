@@ -1,31 +1,21 @@
 <template>
-    <h2>wydatki</h2>
-    <div class="p-6 text-gray-900">
+    <h2 class="inventory-h2">Wydatki</h2>
+        <div class="inventory-form">
         <form @submit.prevent="submit" ref="createInvoiceForm">
-            <label for="expense_description">Opis</label>
-            <input id="expense_description" v-model="outcomeForm.description" />
-            <label for="expense_number">Numer</label>
-            <input id="expense_number" v-model="outcomeForm.number" />
-            <label for="equipment">Wyposażenie</label>
-            <input id="equipment" v-model="outcomeForm.equipment" />
-            <label for="material">Materiały</label>
-            <input id="material" v-model="outcomeForm.material" />
-            <label for="maintenance">Wyżywienie</label>
-            <input id="maintenance" v-model="outcomeForm.maintenance" />
-            <label for="service">Usługi</label>
-            <input id="service" v-model="outcomeForm.service" />
-            <label for="transport">Transport</label>
-            <input id="transport" v-model="outcomeForm.transport" />
-            <label for="delegation">Delegacje</label>
-            <input id="delegation" v-model="outcomeForm.delegation" />
-            <label for="accommodation">Zakwaterowanie</label>
-            <input id="accommodation" v-model="outcomeForm.accommodation" />
-            <label for="salary">Wynagrodzenie</label>
-            <input id="salary" v-model="outcomeForm.salary" />
+            <input class="input-income" placeholder="Opis" v-model="outcomeForm.description" />
+            <input class="input-income" placeholder="Numer" v-model="outcomeForm.number" />
+            <input class="input-income" placeholder="Wyposażenie" v-model="outcomeForm.equipment" />
+            <input class="input-income" placeholder="Materiały" v-model="outcomeForm.material" />
+            <input class="input-income" placeholder="Wyżywienie" v-model="outcomeForm.maintenance" />
+            <input class="input-income" placeholder="Usługi" v-model="outcomeForm.service" />
+            <input class="input-income" placeholder="Transport" v-model="outcomeForm.transport" />
+            <input class="input-income" placeholder="Delegacje" v-model="outcomeForm.delegation" />
+            <input class="input-income" placeholder="Zakwaterowanie" v-model="outcomeForm.accommodation" />
+            <input class="input-income" placeholder="Wynagrodzenie" v-model="outcomeForm.salary" />
 
-            <button type="submit">Submit</button>
+            <button class="small-button" type="submit">Submit</button>
         </form>
-    </div>
+        </div>
 </template>
 
 <script>

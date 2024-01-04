@@ -170,3 +170,39 @@ body{
     align-items: center;
     align-content: center;
 }
+
+.input-incode::placeholder
+{
+    color: #538F87;
+}
+.input-income
+{
+    height: 2rem;
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+    padding-top: 0;
+    font-size: 0.7rem;
+    margin-right: 0.3rem;
+    color: #142601;
+    border-radius: 5px;
+    border: .5px solid #142601;
+    width: 8%;
+}
+.income-th
+{
+    padding-left: 0.5rem;
+    border-left: 1px solid rgba(20, 38, 1, 0.5);
+    padding-right: 0.5rem;
+    width: 9%;
+}
+.income-book {
+    margin-top: 1rem;
+    color: #142601;
+    display: flex;
+    flex-direction: column;
+    font-size: 10px;
+    height: 100vh;
+    width: 85vw;
+    align-items: center;
+    align-content: center;
+}
