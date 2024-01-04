@@ -20,7 +20,7 @@ const showingNavigationDropdown = ref(false);
                     <div class="flex justify-between h-16">
                         <div class="nav-box-content-flex">
                             <!-- Logo -->
-                            <div class="shrink-0 flex items-center">
+                            <div class="nav-box-application-logo">
                                 <Link :href="route('book.show')">
                                     <ApplicationLogo
                                         class="block h-9 w-auto fill-current text-gray-800"
@@ -29,22 +29,22 @@ const showingNavigationDropdown = ref(false);
                             </div>
 
                             <!-- Navigation Links -->
-                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                                <router-link to="/fin">ks finansowa</router-link>
+                            <div class="nav-box-content-link">
+                                <router-link to="/fin">Książka Finansowa</router-link>
                             </div>
-                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                                <router-link to="/bank">ks bank.</router-link>
+                            <div class="nav-box-content-link">
+                                <router-link to="/bank">Książka Bankowa</router-link>
                             </div>
-                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                                <router-link to="/inventory">ks inwentarzowa</router-link>
+                            <div class="nav-box-content-link">
+                                <router-link to="/inventory">Książka inwentarzowa</router-link>
                             </div>
-                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                            <div class="nav-box-content-link">
                                 <router-link to="/reports">Raporty</router-link>
                             </div>
-                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                            <div class="nav-box-content-link">
                                 <router-link :to="{ name: 'bookManagement' }">Zarządzaj książkami</router-link>
                             </div>
-                            <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                            <div class="nav-box-content-link">
                                 <router-link :to="{ name: 'usersManagement' }">Użytkownicy</router-link>
                             </div>
                         </div>
@@ -139,7 +139,6 @@ const showingNavigationDropdown = ref(false);
     height: 30px;
 }
 .nav-box {
-    padding-left: 2vw;
     padding-right: 2vw;
     background-color: #538F87;
     width: 15vw;
@@ -149,6 +148,7 @@ const showingNavigationDropdown = ref(false);
     width: 15w;
     display: flex;
     flex-direction: column;
+    margin-bottom: 2rem;
 }
 .nav-box-content-flex {
     width: 15vw;
@@ -158,13 +158,31 @@ const showingNavigationDropdown = ref(false);
 }
 .authenticated-layout-box{
     display: flex;
+    height: 100vh;
 }
 .nav-box-content-link
 {
+    width: 15vw;
     font-size: 14px;
     color: #F5F5F5;
+    padding-left: 2vw;
+    height: 4vh;
+    font-size: 1rem;
+    font-weight: 500;
+}
+.nav-box-content-link:hover
+{
+    width: 15vw;
+    font-size: 14px;
+    color: #538F87;
+    padding-left: 2vw;
+    height: 4vh;
+    background-color: #F5F5F5;
+    font-size: 1rem;
+    font-weight: 500;
 }
 .nav-box-application-logo {
+    margin-top: 2vh;
     margin-bottom: 15vh;
 }
 </style>

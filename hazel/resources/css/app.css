@@ -1,6 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+
+body{
+    font-family: 'Lato', sans-serif;
+}
 
 .primary-button
 {
@@ -11,7 +16,6 @@
     width: 100%;
     text-align: center;
     margin-top: 10px;
-    padding: 5px;
 }
 .primary-button:hover
 {
@@ -20,4 +24,149 @@
     border: 2px solid #762916;
     border-radius: 5px;
     width: 100%;
+}
+.small-button
+{
+    background-color: #ffffff;
+    color: #762916;
+    border: 2px solid #762916;
+    border-radius: 5px;
+    width: 10%;
+    text-align: center;
+    height: 2rem;
+}
+.small-button:hover
+{
+    background-color: #762916;
+    color: #ffffff;
+    border: 2px solid #762916;
+    border-radius: 5px;
+    width: 10%;
+}
+.inventory-book {
+    margin-top: 1rem;
+    color: #142601;
+    display: flex;
+    flex-direction: column;
+    font-size: 10px;
+    height: 100vh;
+    width: 85vw;
+    align-items: center;
+    align-content: center;
+}
+.inventory-table{
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: row;
+    width: 75vw;
+    color: #142601;
+}
+.inventory-h2
+{
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+.inventory-table-items
+{
+    font-size: 1rem;
+    text-align: center;
+    width: 90%;    
+    align-items: center;
+    align-content: center;
+}
+.inventory-table-header
+{
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-bottom: 2px solid #142601;
+    border-left: 0.5px solid #142601;
+}
+.inventory-table-item
+{
+    font-size: 1rem;
+    border-bottom: 1px solid #142601;
+}
+.inventory-th
+{
+    padding-left: 0.5rem;
+    border-left: 1px solid rgba(20, 38, 1, 0.5);
+    padding-right: 0.5rem;
+}
+.inventory-form{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-size: 0.8rem;
+    width: 75vw;
+}
+.input-users{
+    height: 2rem;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    padding-top: 0;
+    font-size: 1rem;
+    margin-right: 0.5rem;
+    color: #142601;
+    border-radius: 5px;
+    border: .5px solid #142601;
+    width: 30%;
+    text-align:center;
+    align-items: center;
+}
+.input-users::placeholder
+{
+    color: #538F87;
+}
+.user-form{
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+    width: 75vw;
+}
+.input-inventory::placeholder
+{
+    color: #538F87;
+}
+.input-inventory
+{
+    height: 2rem;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    padding-top: 0;
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
+    color: #142601;
+    border-radius: 5px;
+    border: .5px solid #142601;
+    width: 10%;
+}
+#inventory-date
+{
+    margin-bottom: 20px;
+    width: 10vw;
+}
+.inventory-h3
+{
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+.user-h3
+{
+    font-size: 0.8rem;
+    margin-right: 1vw;
+}
+.inventory-add
+{
+    margin-bottom: 2vh;
+}
+.user-book {
+    margin-top: 1rem;
+    color: #142601;
+    display: flex;
+    flex-direction: column;
+    font-size: 10px;
+    height: 100vh;
+    width: 85vw;
+    align-items: center;
+    align-content: center;
 }

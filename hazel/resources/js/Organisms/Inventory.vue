@@ -1,71 +1,66 @@
 <template>
-    <div class="py-12">
+    <div class="inventory-book">
+    <div class="inventory-add">
         <div class="mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg" style="overflow: visible">
 
-                <h2>INWENTARZ</h2>
-                <div class="p-6 text-gray-900">
+                <h2 class="inventory-h2">INWENTARZ</h2>
+                <div class="inventory-form">
                     <form @submit.prevent="submit" ref="createInventoryForm">
-                        <label for="inventory-date">Data</label>
+                        <label class="inventory-h3" for="inventory-date">Data</label>
                         <VueDatePicker id="inventory-date" v-model="inventoryForm.date" :enable-time-picker="false"
                                        :multi-calendars="{ count: 3 }"
                                        :start-date="startDate"
                                        focus-start-date auto-apply></VueDatePicker>
-                        <label for="name">Nazwa</label>
-                        <input id="name" v-model="inventoryForm.name" />
-                        <label for="number">Numer faktury</label>
-                        <input id="number" v-model="inventoryForm.doc_number" />
-                        <label for="quantity">Ilość</label>
-                        <input id="quantity" v-model="inventoryForm.quantity" />
-                        <label for="value">Wartość</label>
-                        <input id="value" v-model="inventoryForm.value" />
-                        <label for="financial_book">Książka</label>
-                        <select id="financial_book" v-model="inventoryForm.financial_book">
-                            <option disabled value="">Please select one</option>
+                        <input class="input-inventory" placeholder="Nazwa" v-model="inventoryForm.name" />
+                        <input class="input-inventory"  placeholder="Numer faktury" v-model="inventoryForm.doc_number" />
+                        <input class="input-inventory" placeholder="Ilość" v-model="inventoryForm.quantity" />
+                        <input class="input-inventory"  placeholder="Wartość" v-model="inventoryForm.value" />
+
+                        <select class="input-inventory"  v-model="inventoryForm.financial_book">
+                            <option disabled value="Książka">Please select one</option>
                             <option value="1">ks. finansowa</option>
                             <option value="0">ks. bankowa</option>
                         </select>
-                        <label for="record_number">Numer inwentarzowy</label>
-                        <input id="record_number" v-model="inventoryForm.record_number" />
-                        <label for="description">Opis</label>
-                        <input id="description" v-model="inventoryForm.description" />
-
-                        <button type="submit">Submit</button>
+                        <input class="input-inventory" placeholder="Numer inwentarzowy" v-model="inventoryForm.record_number" />
+                        <input class="input-inventory"  placeholder="Opis" v-model="inventoryForm.description" />
+                        <button class="small-button" type="submit">Submit</button>
                     </form>
                 </div>
             </div>
         </div>
     </div>
 
-    <div>
-        <table>
-            <tr>
-                <th>Data</th>
-                <th>Numer inwentarzowy</th>
-                <th>Nazwa</th>
-                <th>Numer dokumentu</th>
-                <th>Książka finansowa</th>
-                <th>Ilość</th>
-                <th>Cena jednostkowa</th>
-                <th>Wartość</th>
-                <th>Opis</th>
+    <div class="inventory-table">
+        <table class="inventory-table-items">
+            <tr class="inventory-table-header">
+                <th class="inventory-th">Data</th>
+                <th class="inventory-th">Numer inwentarzowy</th>
+                <th class="inventory-th">Nazwa</th>
+                <th class="inventory-th">Numer dokumentu</th>
+                <th class="inventory-th">Książka finansowa</th>
+                <th class="inventory-th">Ilość</th>
+                <th class="inventory-th">Cena jednostkowa</th>
+                <th class="inventory-th">Wartość</th>
+                <th class="inventory-th">Opis</th>
             </tr>
-            <tr v-for="item in inventory">
-                <td>{{ formatDate(item.date) }}</td>
-                <td>{{ item.record_number }}</td>
-                <td>{{ item.name }}</td>
-                <td>{{ item.doc_number }}</td>
-                <td>{{ item.financial_book }}</td>
-                <td>{{ item.quantity }}</td>
-                <td>{{ item.value }}</td>
-                <td>{{ item.quantity * item.value }}</td>
-                <td>{{ item.description }}</td>
-                <td>
+            <tr class="inventory-table-item" v-for="item in inventory">
+                <td class="inventory-th">{{ formatDate(item.date) }}</td>
+                <td class="inventory-th">{{ item.record_number }}</td>
+                <td class="inventory-th">{{ item.name }}</td>
+                <td class="inventory-th">{{ item.doc_number }}</td>
+                <td class="inventory-th">{{ item.financial_book }}</td>
+                <td class="inventory-th">{{ item.quantity }}</td>
+                <td class="inventory-th">{{ item.value }}</td>
+                <td class="inventory-th">{{ item.quantity * item.value }}</td>
+                <td class="inventory-th">{{ item.description }}</td>
+                <td class="inventory-th">
                     <button type="button" @click="deleteItem(item.id)" class="btn btn-danger">Delete</button>
                 </td>
             </tr>
         </table>
     </div>
+</div>
 </template>
 
 <script>

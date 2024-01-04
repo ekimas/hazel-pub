@@ -1,31 +1,34 @@
 <template>
-    <form @submit.prevent="submit">
-        <label for="books">Wybierz książkę:</label>
+    <div class="user-book">
+    <div class="user-form">
+        <form @submit.prevent="submit">
+            <label class="user-h3" for="books">Wybierz książkę:</label>
 
-        <select name="books" id="books" v-model="bookName">
-            <option v-for="book in books" :value="book.id">{{ book.name }}</option>
-        </select>
-        <label for="users">Wybierz użytkownika:</label>
+            <select class="input-users" name="books" id="books" v-model="bookName">
+                <option v-for="book in books" :value="book.id">{{ book.name }}</option>
+            </select>
+            <label class="user-h3" for="users">Wybierz użytkownika:</label>
 
-        <select name="users" id="users" v-model="userName">
-            <option v-for="user in users" :value="user.id">{{ user.name }}</option>
-        </select>
+            <select class="input-users" name="users" id="users" v-model="userName">
+                <option v-for="user in users" :value="user.id">{{ user.name }}</option>
+            </select>
 
-        <primary-button type="submit" @click="submit">Przypisz</primary-button>
-    </form>
-
-    <table>
-        <tr>
-            <th>Id</th>
-            <th>Nazwa</th>
-            <th>Email</th>
-            <th>Aktywny</th>
+            <button class="small-button" type="submit" @click="submit">Przypisz</button>
+        </form>
+    </div>
+    <div class="inventory-table">
+    <table class="inventory-table-items">
+        <tr class="inventory-table-header">
+            <th class="inventory-th">Id</th>
+            <th class="inventory-th">Nazwa</th>
+            <th class="inventory-th">Email</th>
+            <th class="inventory-th">Aktywny</th>
         </tr>
-        <tr v-for="user in users">
-            <td>{{ user.id }}</td>
-            <td>{{ user.name }}</td>
-            <td>{{ user.email }}</td>
-            <td>
+        <tr class="inventory-table-item" v-for="user in users">
+            <td class="inventory-th">{{ user.id }}</td>
+            <td class="inventory-th">{{ user.name }}</td>
+            <td class="inventory-th">{{ user.email }}</td>
+            <td class="inventory-th">
                 <Switch
                 :checked="user.active"
                 @update:checked="toggle(user.id)"
@@ -37,6 +40,8 @@
             </td>
         </tr>
     </table>
+    </div>
+    </div>
 </template>
 
 <script>
