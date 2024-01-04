@@ -1,5 +1,5 @@
 <template>
-    <div style="width: 100%; display: flex; gap: 20px;">
+    <div style="margin-left:1rem; width: 85vw; display: flex; gap: 20px;">
         <router-link :to="{ name: 'financeOutcome' }">Wydatki</router-link>
         <button style="padding: 10px; border: 1px solid black;" @click="showForm = 'outcome-form'">+</button>
         <router-link :to="{ name: 'financeIncome' }">Wpływy</router-link>
