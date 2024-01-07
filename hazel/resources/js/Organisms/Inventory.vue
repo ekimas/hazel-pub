@@ -30,7 +30,7 @@
             </div>
         </div>
     </div>
-
+    <div class="inventory-table-box">
     <div class="inventory-table">
         <table class="inventory-table-items">
             <tr class="inventory-table-header">
@@ -60,6 +60,7 @@
             </tr>
         </table>
     </div>
+    </div>  
 </div>
 </template>
 

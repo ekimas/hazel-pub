@@ -1,7 +1,6 @@
 <template>
     <h2 class="inventory-h2">Wpływy</h2>
         <div class="inventory-form">
-            <div class="p-6 text-gray-900">
                 <form @submit.prevent="submit" ref="createInvoiceForm">
                     <input class="input-income" placeholder="Opis"  v-model="incomeForm.description" />
                     <input class="input-income" placeholder="Numer" v-model="incomeForm.number" />
@@ -13,9 +12,8 @@
                     <input class="input-income" placeholder="Darowizna" v-model="incomeForm.donation" />
                     <input class="input-income" placeholder="Środki własne" v-model="incomeForm.own_money" />
                     <input class="input-income" placeholder="Środki poobozowe" v-model="incomeForm.carry_over" />
-                    <button class="small-button" type="submit">Submit</button>
+                    <button class="small-button-income" type="submit">Submit</button>
                 </form>
-            </div>
         </div>
 </template>
 

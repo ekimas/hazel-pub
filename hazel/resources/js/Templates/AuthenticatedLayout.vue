@@ -128,61 +128,62 @@ const showingNavigationDropdown = ref(false);
 .nav-box-content-link-area {
     display: flex;
     flex-direction: row;
-    margin-top: 2vh;
+    margin-top: 20px;
     align-content: center;
     align-items: center;
     width: 100%;
 }
 .nav-box-content-link-icon {
-    margin-right: .5vw;
+    margin-right: 40px;
     width: 30px;
     height: 30px;
 }
 .nav-box {
-    padding-right: 2vw;
+    padding-right: 40px;
     background-color: #538F87;
-    width: 15vw;
+    width: 180px;
     align-items: center;
 }
 .nav-box-content {
-    width: 15w;
+    width: 180px;
     display: flex;
     flex-direction: column;
     margin-bottom: 2rem;
 }
 .nav-box-content-flex {
-    width: 15vw;
+    width: 180px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 .authenticated-layout-box{
     display: flex;
-    height: 100vh;
+    height: 100%;
+    min-height: 100vh;
 }
 .nav-box-content-link
 {
-    width: 15vw;
+    width: 180px;
     font-size: 14px;
     color: #F5F5F5;
-    padding-left: 2vw;
-    height: 4vh;
+    padding-left: 10px;
+    height: 60px;
     font-size: 1rem;
     font-weight: 500;
 }
 .nav-box-content-link:hover
 {
-    width: 15vw;
+    width: 180px;
     font-size: 14px;
     color: #538F87;
-    padding-left: 2vw;
-    height: 4vh;
+    padding-left: 20px;
+    height: 60px;
     background-color: #F5F5F5;
     font-size: 1rem;
     font-weight: 500;
 }
 .nav-box-application-logo {
-    margin-top: 2vh;
-    margin-bottom: 15vh;
+    margin-top: 20px;
+    margin-bottom: 100px;
 }
 </style>

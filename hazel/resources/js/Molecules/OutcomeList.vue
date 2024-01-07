@@ -5,37 +5,37 @@
             <div class="inventory-table">
         <table class="inventory-table-items">
             <thead>
-            <tr class="inventory-table-header">
-                <th class="income-th">Opis</th>
-                <th class="income-th">Numer</th>
-                <th class="income-th">Wyposażenie</th>
-                <th class="income-th">Materiały</th>
-                <th class="income-th">Wyżywienie</th>
-                <th class="income-th">Usługi</th>
-                <th class="income-th">Transport</th>
-                <th class="income-th">Delegacje</th>
-                <th class="income-th">Zakwaterowanie</th>
-                <th class="income-th">Wynagrodzenie</th>
+            <tr class="outcome-table-header">
+                <th class="outcome-th-1">Opis</th>
+                <th class="outcome-th-2">Numer</th>
+                <th class="outcome-th-3">Wyposażenie</th>
+                <th class="outcome-th-4">Materiały</th>
+                <th class="outcome-th-5">Wyżywienie</th>
+                <th class="outcome-th-6">Usługi</th>
+                <th class="outcome-th-7">Transport</th>
+                <th class="outcome-th-8">Delegacje</th>
+                <th class="outcome-th-9">Zakwaterowanie</th>
+                <th class="outcome-th-10">Wynagrodzenie</th>
             </tr>
             </thead>
         </table>
         </div>
-        <div class="inventory-form">
+        <div class="income-form">
         <form @submit.prevent="updateInvoice(invoice.id, invoice)" v-for="invoice in outInvoices">
-            <input class="income-th" :value="invoice.description" @input="event => invoiceForm.description = event.target.value" />
-            <input class="income-th" :value="invoice.number" @input="event => invoiceForm.number = event.target.value" />
-            <input class="income-th" :value="invoice.equipment" @input="event => invoiceForm.equipment = event.target.value" />
-            <input class="income-th" :value="invoice.material" @input="event => invoiceForm.material = event.target.value" />
-            <input class="income-th" :value="invoice.maintenance" @input="event => invoiceForm.maintenance = event.target.value" />
-            <input class="income-th" :value="invoice.service" @input="event => invoiceForm.service = event.target.value" />
-            <input class="income-th" :value="invoice.transport" @input="event => invoiceForm.transport = event.target.value" />
-            <input class="income-th" :value="invoice.delegation" @input="event => invoiceForm.delegation = event.target.value" />
-            <input class="income-th" :value="invoice.accommodation" @input="event => invoiceForm.accommodation = event.target.value" />
-            <input class="income-th" :value="invoice.salary" @input="event => invoiceForm.salary = event.target.value" />
+            <input class="outcome-th-1" :value="invoice.description" @input="event => invoiceForm.description = event.target.value" />
+            <input class="outcome-th-2" :value="invoice.number" @input="event => invoiceForm.number = event.target.value" />
+            <input class="outcome-th-3" :value="invoice.equipment" @input="event => invoiceForm.equipment = event.target.value" />
+            <input class="outcome-th-4" :value="invoice.material" @input="event => invoiceForm.material = event.target.value" />
+            <input class="outcome-th-5" :value="invoice.maintenance" @input="event => invoiceForm.maintenance = event.target.value" />
+            <input class="outcome-th-6" :value="invoice.service" @input="event => invoiceForm.service = event.target.value" />
+            <input class="outcome-th-7" :value="invoice.transport" @input="event => invoiceForm.transport = event.target.value" />
+            <input class="outcome-th-8" :value="invoice.delegation" @input="event => invoiceForm.delegation = event.target.value" />
+            <input class="outcome-th-9" :value="invoice.accommodation" @input="event => invoiceForm.accommodation = event.target.value" />
+            <input class="outcome-th-10" :value="invoice.salary" @input="event => invoiceForm.salary = event.target.value" />
             <input class="hidden" :value="invoice.online" disabled/>
 
-            <button type="submit">Update</button>
-            <button type="button" @click="deleteInvoice(invoice.id)" class="btn btn-danger">Delete</button>
+            <button class="btn-update-row" type="submit">U</button>
+            <button type="button" @click="deleteInvoice(invoice.id)" class="btn-danger-row">X</button>
         </form>
         </div>
         </div>

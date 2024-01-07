@@ -16,6 +16,7 @@
             <button class="small-button" type="submit" @click="submit">Przypisz</button>
         </form>
     </div>
+    <div class="user-table-box">
     <div class="inventory-table">
     <table class="inventory-table-items">
         <tr class="inventory-table-header">
@@ -42,6 +43,7 @@
     </table>
     </div>
     </div>
+</div>
 </template>
 
 <script>

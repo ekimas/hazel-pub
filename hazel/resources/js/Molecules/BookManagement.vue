@@ -1,4 +1,5 @@
 <template>
+    <div class="managements-book">
     <div class="inventory-book">
         <div class="user-form">
             <form @submit.prevent="submit">
@@ -33,6 +34,7 @@
             </td>
         </tr>
     </table>
+    </div>
     </div>
     </div>
 </template>
