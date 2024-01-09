@@ -61,7 +61,6 @@ export default {
             }
         },
         showForm(name) {
-            console.log(name);
             this.openedForm = name;
 
             if (this.openedForm !== '') {
