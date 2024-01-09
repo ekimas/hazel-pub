@@ -42,7 +42,7 @@ Route::middleware('auth')->group(function () {
      */
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    //Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     /**
      * ==============================
@@ -59,13 +59,14 @@ Route::middleware('auth')->group(function () {
      * ==============================
      */
     Route::get('/book/{bookId?}', [BookController::class, 'show'])->name('book.show')->where('bookId', '[0-9]+');;
-    Route::get('/books/{onlyActive?}', [BookController::class, 'list'])->name('book.list');
     Route::post('/book', [BookController::class, 'store'])->name('book.store');
     Route::delete('/book/{id}', [BookController::class, 'destroy'])->name('book.destroy');
-    Route::get('/book/{id}/activate', [BookController::class, 'activate'])->name('book.activate');
 
     Route::get('/book/generate', [BookController::class, 'generate'])->name('book.generate');
     Route::get('/book/pdf', [BookController::class, 'pdf'])->name('book.pdf');
+
+    Route::get('/books/{onlyActive?}', [BookController::class, 'list'])->name('book.list')->middleware([\App\Http\Middleware\EnsureIsAdmin::class]);
+    Route::get('/book/{id}/activate', [BookController::class, 'activate'])->name('book.activate')->middleware([\App\Http\Middleware\EnsureIsAdmin::class]);
 
     /**
      * ==============================
@@ -76,21 +77,24 @@ Route::middleware('auth')->group(function () {
     Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
     Route::delete('/inventory/{id}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
 
-    /**
-     * ==============================
-     * Users routes
-     * ==============================
-     */
-    Route::get('/users', [UserController::class, 'list'])->name('users.list');
-    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
-    Route::get('/users/{id}/activate', [UserController::class, 'activate'])->name('users.activate');
+    Route::middleware([\App\Http\Middleware\EnsureIsAdmin::class])->group(function () {
+        /**
+         * ==============================
+         * Users routes
+         * ==============================
+         */
+        Route::get('/users', [UserController::class, 'list'])->name('users.list');
+        Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+        Route::get('/users/{id}/activate', [UserController::class, 'activate'])->name('users.activate');
 
-    /**
-     * ==============================
-     * Book_user routes
-     * ==============================
-     */
-    Route::post('/user/book', [UserController::class, 'assignBook'])->name('user.assign');
+        /**
+         * ==============================
+         * Book_user routes
+         * ==============================
+         */
+        Route::post('/user/book', [UserController::class, 'assignBook'])->name('user.assign');
+    });
+
 });
 
 require __DIR__ . '/auth.php';
