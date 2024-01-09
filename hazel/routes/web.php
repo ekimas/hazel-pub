@@ -5,6 +5,7 @@ use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -24,14 +25,14 @@ use Inertia\Inertia;
  * ==============================
  */
 Route::get('/', function () {
-    if ((new App\Services\LoginService)->authenticated()) {
+    if (Gate::allows('is-active')) {
         return redirect()->route('book.show');
-    } else {
-        return Inertia::render('Auth/Login', [
-            'canResetPassword' => Route::has('password.request'),
-            'status' => session('status'),
-        ]);
     }
+
+    return Inertia::render('Auth/Login', [
+        'canResetPassword' => Route::has('password.request'),
+        'status' => session('status'),
+    ]);
 });
 
 Route::middleware('auth')->group(function () {
