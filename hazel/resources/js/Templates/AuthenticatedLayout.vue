@@ -36,7 +36,7 @@ const showingNavigationDropdown = ref(false);
                                 <router-link to="/bank">Książka Bankowa</router-link>
                             </div>
                             <div class="nav-box-content-link">
-                                <router-link to="/inventory">Książka inwentarzowa</router-link>
+                                <router-link to="/inventory">Książka Inwentarzowa</router-link>
                             </div>
                             <div class="nav-box-content-link">
                                 <router-link to="/reports">Raporty</router-link>
