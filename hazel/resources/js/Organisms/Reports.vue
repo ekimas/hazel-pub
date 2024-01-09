@@ -1,16 +1,17 @@
 <template>
-    Raporty
-    <div class="flex gap-4 flex-col">
-        <div class="inventory-form">
-            <form>
+    <h2 class="inventory-h2">Raporty</h2>
+   <div class="flex gap-4 flex-col">
+    <div class="reports-form">
+        
+            <form class="form-report">
                 <label for="years">Rok</label>
                 <select id="years" v-model="settings.year">
                     <option :value="2023">2023</option>
                     <option>{{ actualYear }}</option>
                 </select>
 
-                <button type="submit" @click.prevent="generate(0)">Generuj Książka finansowa</button>
-                <button type="submit" @click.prevent="generate(1)">Generuj Książka bankowa</button>
+                <button class="small-button-reports" type="submit" @click.prevent="generate(0)">Generuj Książka finansowa</button>
+                <button class="small-button-reports" type="submit" @click.prevent="generate(1)">Generuj Książka bankowa</button>
     <!--            <button type="submit">Generuj Książka inwetarzowa</button>-->
             </form>
         </div>
