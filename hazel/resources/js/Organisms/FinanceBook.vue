@@ -1,15 +1,15 @@
 <template>
-    <div style="width: 100%; display: flex; gap: 20px;">
+    <div style="margin-left:1rem; width: 1100px; display: flex; gap: 20px;">
         <router-link :to="{ name: 'financeOutcome' }">Wydatki</router-link>
         <button style="padding: 10px; border: 1px solid black;" @click="showForm = 'outcome-form'">+</button>
         <router-link :to="{ name: 'financeIncome' }">Wpływy</router-link>
         <button style="padding: 10px; border: 1px solid black;" @click="showForm = 'income-form'">+</button>
     </div>
 
-            <div class="py-12">
+            <div class="inventory-book">
                 <div class="mx-auto sm:px-6 lg:px-8">
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                        <div class="income-form" v-if="showForm === 'income-form'">
+                        <div class="income-form-box" v-if="showForm === 'income-form'">
                             <income-form :online="false"/>
                         </div>
 

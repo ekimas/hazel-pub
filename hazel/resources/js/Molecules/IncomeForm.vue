@@ -1,31 +1,20 @@
 <template>
-    <h2>wpływy</h2>
-    <div class="p-6 text-gray-900">
-        <form @submit.prevent="submit" ref="createInvoiceForm">
-            <label for="description">Opis</label>
-            <input id="description" v-model="incomeForm.description" />
-            <label for="number">Numer</label>
-            <input id="number" v-model="incomeForm.number" />
-            <label for="due">Składka programowa</label>
-            <input id="due" v-model="incomeForm.due" />
-            <label for="service_percentage">Koszt obsługi</label>
-            <input id="service_percentage" v-model="incomeForm.service_percentage" />
-            <label for="atm">Wpłaty/wypłaty</label>
-            <input id="atm" v-model="incomeForm.atm" />
-            <label for="grant_ko">Dotacja KO</label>
-            <input id="grant_ko" v-model="incomeForm.grant_ko" />
-            <label for="grant">Dotacja</label>
-            <input id="grant" v-model="incomeForm.grant" />
-            <label for="donation">Darowizna</label>
-            <input id="donation" v-model="incomeForm.donation" />
-            <label for="own_money">Środki własne</label>
-            <input id="own_money" v-model="incomeForm.own_money" />
-            <label for="carry_over">Środki poobozowe</label>
-            <input id="carry_over" v-model="incomeForm.carry_over" />
-
-            <button type="submit">Submit</button>
-        </form>
-    </div>
+    <h2 class="inventory-h2">Wpływy</h2>
+        <div class="inventory-form">
+                <form @submit.prevent="submit" ref="createInvoiceForm">
+                    <input class="input-income" placeholder="Opis"  v-model="incomeForm.description" />
+                    <input class="input-income" placeholder="Numer" v-model="incomeForm.number" />
+                    <input class="input-income" placeholder="Składka programowa" v-model="incomeForm.due" />
+                    <input class="input-income" placeholder="Koszt obsługi" v-model="incomeForm.service_percentage" />
+                    <input class="input-income" placeholder="Wpłaty/wypłaty" v-model="incomeForm.atm" />
+                    <input class="input-income" placeholder="Dotacja KO" v-model="incomeForm.grant_ko" />
+                    <input class="input-income" placeholder="Dotacja" v-model="incomeForm.grant" />
+                    <input class="input-income" placeholder="Darowizna" v-model="incomeForm.donation" />
+                    <input class="input-income" placeholder="Środki własne" v-model="incomeForm.own_money" />
+                    <input class="input-income" placeholder="Środki poobozowe" v-model="incomeForm.carry_over" />
+                    <button class="small-button-income" type="submit">Submit</button>
+                </form>
+        </div>
 </template>
 
 <script>

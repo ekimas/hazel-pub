@@ -1,11 +1,11 @@
 <template>
-    <div style="width: 100%; display: flex; gap: 20px;">
+    <div style="margin-left:1rem; width: 1100px; display: flex; gap: 20px;">
         <router-link :to="{ name: 'bankOutcome' }">Wydatki</router-link>
         <button style="padding: 10px; border: 1px solid black;">+</button>
         <router-link :to="{ name: 'bankIncome' }">Wpływy</router-link>
         <button style="padding: 10px; border: 1px solid black;">+</button>
     </div>
-            <div class="py-12" style="background-color: royalblue;">
+            <div class="inventory-book">
                 <div class="mx-auto sm:px-6 lg:px-8">
                     <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
 

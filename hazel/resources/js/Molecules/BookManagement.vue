@@ -1,37 +1,42 @@
 <template>
-    <form @submit.prevent="submit">
-        <label for="name">Nazwa książki</label>
-        <input id="name" name="name" v-model="bookName"/>
-
-        <primary-button type="submit" @click="submit">Dodaj książkę</primary-button>
-    </form>
-
-    <table>
-        <tr>
-            <th>Id</th>
-            <th>Nazwa</th>
-            <th>Użytkownicy</th>
+    <div class="managements-book">
+    <div class="inventory-book">
+        <div class="user-form">
+            <form @submit.prevent="submit">
+                <input class="input-users" id="name" name="name" placeholder="Nazwa książki" v-model="bookName"/>
+                <button class="small-button"  @click="submit">Dodaj książkę</button>
+            </form>
+        </div>
+    <div class="inventory-table">
+    <table class="inventory-table-items">
+        <tr class="inventory-table-header">
+            <th class="inventory-th">Id</th>
+            <th class="inventory-th">Nazwa</th>
+            <th class="inventory-th">Użytkownicy</th>
         </tr>
-        <tr v-for="book in books">
-            <td>{{ book.id }}</td>
-            <td>{{ book.name }}</td>
-            <td>
+        <tr class="inventory-table-item" v-for="book in books">
+            <td class="inventory-th">{{ book.id }}</td>
+            <td class="inventory-th">{{ book.name }}</td>
+            <td class="inventory-th">
                 <Switch
                 :checked="book.active"
                 @update:checked="toggle(book.id)"
                 label=""
                 />
             </td>
-            <td>
+            <td class="inventory-th">
                 <button type="button" @click="deleteBook(book.id)" class="btn btn-danger">Delete</button>
             </td>
-            <td>
+            <td class="inventory-th">
                 <ul>
                     <li v-for="user in book.users">{{ user.name }}</li>
                 </ul>
             </td>
         </tr>
     </table>
+    </div>
+    </div>
+    </div>
 </template>
 
 <script>

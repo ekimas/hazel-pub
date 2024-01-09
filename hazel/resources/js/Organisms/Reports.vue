@@ -34,7 +34,7 @@ export default {
         }
     },
     methods: {
-        async generate(book) {
+        generate(book) {
             const endpoint = new URL(window.location.origin + '/book/generate');
 
             endpoint.searchParams.append('year', this.settings.year);
@@ -50,11 +50,6 @@ export default {
                     "encode": "null"
                 }
             };
-
-            // axios.get('/book/generate').then(response => {
-            //     // response.data is an empty object
-            //     console.log(response);
-            // });
 
             axios.get(endpoint.href, {
                 responseType: 'arraybuffer',
