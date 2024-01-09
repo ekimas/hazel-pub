@@ -5,15 +5,9 @@
             <form>
                 <label for="years">Rok</label>
                 <select id="years" v-model="settings.year">
+                    <option :value="2023">2023</option>
                     <option>{{ actualYear }}</option>
                 </select>
-
-    <!--            <input type="checkbox" id="finance" name="finance" value="finance" checked v-model="settings.checked">-->
-    <!--            <label for="finance">Książka finansowa</label><br>-->
-    <!--            <input type="checkbox" id="bank" name="bank" value="bank" checked v-model="settings.checked">-->
-    <!--            <label for="bank">Książka bankowa</label><br>-->
-    <!--            <input type="checkbox" id="inventory" name="inventory" value="inventory" checked v-model="settings.checked">-->
-    <!--            <label for="inventory">Książka inwetarzowa</label><br>-->
 
                 <button type="submit" @click.prevent="generate(0)">Generuj Książka finansowa</button>
                 <button type="submit" @click.prevent="generate(1)">Generuj Książka bankowa</button>
