@@ -105,11 +105,6 @@ const submit = () => {
 </template>
 
 <style>
-login-form {
-    width: 400px;
-    align-items: center;
-    align-content: center;
-}
 #email{
     border: 0;
     border-radius: 0;
