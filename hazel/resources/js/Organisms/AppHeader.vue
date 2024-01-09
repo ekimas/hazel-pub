@@ -41,7 +41,7 @@ import BookSelect from '@/Molecules/BookSelect.vue';
                     </template>
 
                     <template #content>
-                        <DropdownLink :href="route('profile.edit')"> Profile </DropdownLink>
+                        <router-link :to="{ name: 'profileManagement' }" >Profile</router-link>
                         <DropdownLink :href="route('logout')" method="post" as="button">
                             Log Out
                         </DropdownLink>
