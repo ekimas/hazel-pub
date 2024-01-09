@@ -24,12 +24,13 @@ class BookController extends Controller
         $this->inventoryRepository = $inventoryRepository;
     }
 
-    public function show(Request $request, int $bookId = 0): \Inertia\Response
+    public function show(Request $request): \Inertia\Response
     {
         $books = $request->user()->books()->get();
+        $bookId = $books->first()->id ?? 0;
 
-        if ($bookId === 0) {
-            $bookId = $books->first()->id ?? 0;
+        if ((int) $request->bookId !== 0) {
+            $bookId = (int) $request->bookId;
         }
 
         session(['bookId' => $bookId]);
