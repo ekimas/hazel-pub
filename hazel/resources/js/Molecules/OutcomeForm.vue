@@ -12,8 +12,7 @@
             <input class="input-income" placeholder="Delegacje" v-model="outcomeForm.delegation" />
             <input class="input-income" placeholder="Zakwaterowanie" v-model="outcomeForm.accommodation" />
             <input class="input-income" placeholder="Wynagrodzenie" v-model="outcomeForm.salary" />
-
-            <button class="small-button" type="submit">Submit</button>
+            <button class="small-button-income" type="submit">Submit</button>
         </form>
         </div>
 </template>

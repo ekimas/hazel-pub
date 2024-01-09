@@ -64,6 +64,29 @@ body{
     width: 10%;
     margin-top: 20px;
 }
+.small-button-reports
+{
+    background-color: #ffffff;
+    color: #762916;
+    border: 2px solid #762916;
+    border-radius: 5px;
+    width: 20%;
+    text-align: center;
+    height: 2rem;
+    margin-top: 20px;
+}
+.small-button-reports:hover
+{
+    background-color: #762916;
+    color: #ffffff;
+    border: 2px solid #762916;
+    border-radius: 5px;
+    width: 20%;
+    margin-top: 20px;
+}
+#years{
+    width: 30%;
+}
 .inventory-book {
     margin-top: 1rem;
     color: #142601;
@@ -132,10 +155,22 @@ body{
     font-size: 0.8rem;
     width: 1200px;
 }
+.reports-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.8rem;
+    width: 1200px;
+}
+.form-report{
+    display: flex;
+    flex-direction: column;
+    width: 1200px;
+    margin-left: 60px;
+}
 .income-form{
     display: flex;
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
     font-size: 0.8rem;
     width: 1200px;
 }

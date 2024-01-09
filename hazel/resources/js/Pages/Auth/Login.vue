@@ -37,7 +37,7 @@ const submit = () => {
             {{ status }}
         </div>
 
-        <form @submit.prevent="submit">
+        <form class="login-form" @submit.prevent="submit">
             <div class="login-box">
                 <div>
                 <TextInput
@@ -105,7 +105,7 @@ const submit = () => {
 </template>
 
 <style>
-form {
+login-form {
     width: 400px;
     align-items: center;
     align-content: center;

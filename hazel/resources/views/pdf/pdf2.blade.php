@@ -9,7 +9,7 @@
     <link href='http://fonts.googleapis.com/css?family=Lato&subset=latin,latin-ext' rel='stylesheet' type='text/css'>
 </head>
 <body>
-<h1>DUPA</h1>
+<h1>KSIĄŻKA BANKOWA</h1>
 <div>
     <span style="text-align: right">Saldo początkowe</span>
     <span>0,00 zł</span>
@@ -23,7 +23,7 @@
             <div>
                 <b>Data</b>
             </div>
-            <div>
+            <div class="desc-column">
                 <b>Opis<br>
                 Numer <br>
                     dokumentu</b>

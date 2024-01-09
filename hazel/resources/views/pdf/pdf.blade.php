@@ -21,13 +21,13 @@
 <table class="table table-bordered">
     <tbody>
         <tr class="first-row">
-            <td>
+            <td style="width:2%">
                 <b>L.p.</b>
             </td>
-            <td>
+            <td style="width:8%">
                 <b>Data</b>
             </td>
-            <td>
+            <td style="width:6%">
                 <b>Opis<br>
                 Numer <br>
                     dokumentu</b>
