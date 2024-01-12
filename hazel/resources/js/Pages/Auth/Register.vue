@@ -22,14 +22,15 @@ const submit = () => {
 
 <template>
     <GuestLayout>
+        <div style="margin-top: 150px; margin-left: 20px; margin-right: 20px;">
         <Head title="Register" />
 
-        <form @submit.prevent="submit">
+        <form class="login-form" @submit.prevent="submit">
             <div>
                 <InputLabel for="name" value="Name" />
 
                 <TextInput
-                    id="name"
+                    id="email"
                     type="text"
                     class="mt-1 block w-full"
                     v-model="form.name"
@@ -75,7 +76,7 @@ const submit = () => {
                 <InputLabel for="password_confirmation" value="Confirm Password" />
 
                 <TextInput
-                    id="password_confirmation"
+                    id="password"
                     type="password"
                     class="mt-1 block w-full"
                     v-model="form.password_confirmation"
@@ -99,5 +100,6 @@ const submit = () => {
                 </PrimaryButton>
             </div>
         </form>
+    </div>
     </GuestLayout>
 </template>
