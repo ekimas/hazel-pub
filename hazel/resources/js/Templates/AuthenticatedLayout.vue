@@ -41,10 +41,10 @@ const showingNavigationDropdown = ref(false);
                             <div class="nav-box-content-link">
                                 <router-link to="/reports">Raporty</router-link>
                             </div>
-                            <div class="nav-box-content-link">
+                            <div class="nav-box-content-link" v-if="$page.props.auth.user.is_admin">
                                 <router-link :to="{ name: 'bookManagement' }">Zarządzaj książkami</router-link>
                             </div>
-                            <div class="nav-box-content-link">
+                            <div class="nav-box-content-link" v-if="$page.props.auth.user.is_admin">
                                 <router-link :to="{ name: 'usersManagement' }">Użytkownicy</router-link>
                             </div>
                         </div>
