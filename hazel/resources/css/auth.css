@@ -1,26 +1,10 @@
-.login-box
-{
-    border: 1px solid #762916;
-    border-radius: 10px;
-    width: 80%;
-    padding: 20px;
-    margin-top: 70%;
-    margin-left: 10%;
-}
-.forgot-password-box
-{
-    align-items: center;
+.login-box, .forgot-password-box {
+    width: 300px;
     display: flex;
     flex-direction: column;
-    align-content: center;
-    border: 1px solid #762916;
-    border-radius: 10px;
-    width: 80%;
-    padding: 20px;
-    margin-top: 40%;
-    margin-left: 10%;
+    gap: 15px;
 }
-*:focus
-{
+
+*:focus {
     outline: 0 none;
 }
