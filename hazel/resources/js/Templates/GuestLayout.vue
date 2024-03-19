@@ -2,8 +2,10 @@
     <div class="guest-layout flex w-full h-full">
         <div class="guest-layout-image w-full" v-bind:style="{ 'background-image': 'url(' + image + ')' }">
         </div>
-        <div class="guest-layout-form">
-            <slot />
+        <div class="guest-layout-form flex items-center w-400 justify-center">
+            <div class="login-form flex justify-center">
+                <slot />
+            </div>
         </div>
     </div>
 </template>
