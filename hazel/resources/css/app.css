@@ -3,13 +3,36 @@
 @tailwind utilities;
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
 
-body{
+html {
+    height: 100%;
+}
+
+body {
     font-family: 'Lato', sans-serif;
     height: 100%;
 }
 
-.primary-button
-{
+@layer components {
+    .focus-default {
+        @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-patina-400
+    }
+
+    .guest-form {
+        width: 300px;
+    }
+}
+
+@layer utilities {
+    .content-flex {
+        @apply gap-15 flex flex-col;
+    }
+}
+
+#app {
+    height: 100%;
+}
+
+.primary-button {
     background-color: #ffffff;
     color: #762916;
     border: 2px solid #762916;
@@ -18,16 +41,16 @@ body{
     text-align: center;
     margin-top: 10px;
 }
-.primary-button:hover
-{
+
+.primary-button:hover {
     background-color: #762916;
     color: #ffffff;
     border: 2px solid #762916;
     border-radius: 5px;
     width: 100%;
 }
-.small-button
-{
+
+.small-button {
     background-color: #ffffff;
     color: #762916;
     border: 2px solid #762916;
@@ -36,16 +59,16 @@ body{
     text-align: center;
     height: 2rem;
 }
-.small-button:hover
-{
+
+.small-button:hover {
     background-color: #762916;
     color: #ffffff;
     border: 2px solid #762916;
     border-radius: 5px;
     width: 10%;
 }
-.small-button-income
-{
+
+.small-button-income {
     background-color: #ffffff;
     color: #762916;
     border: 2px solid #762916;
@@ -55,8 +78,8 @@ body{
     height: 2rem;
     margin-top: 20px;
 }
-.small-button-income:hover
-{
+
+.small-button-income:hover {
     background-color: #762916;
     color: #ffffff;
     border: 2px solid #762916;
@@ -64,8 +87,8 @@ body{
     width: 10%;
     margin-top: 20px;
 }
-.small-button-reports
-{
+
+.small-button-reports {
     background-color: #ffffff;
     color: #762916;
     border: 2px solid #762916;
@@ -75,8 +98,8 @@ body{
     height: 2rem;
     margin-top: 20px;
 }
-.small-button-reports:hover
-{
+
+.small-button-reports:hover {
     background-color: #762916;
     color: #ffffff;
     border: 2px solid #762916;
@@ -84,9 +107,11 @@ body{
     width: 20%;
     margin-top: 20px;
 }
-#years{
+
+#years {
     width: 30%;
 }
+
 .inventory-book {
     margin-top: 1rem;
     color: #142601;
@@ -94,98 +119,96 @@ body{
     flex-direction: column;
     font-size: 10px;
     height: 100%;
-    width: 1200px;
     align-items: center;
     align-content: center;
 }
-.inventory-table{
+
+.inventory-table {
     margin-top: 1rem;
     display: flex;
     flex-direction: row;
-    width: 1200px;
     color: #142601;
 }
-.inventory-table-box
-{
+
+.inventory-table-box {
     margin-left: 60px;
 }
-.user-table-box
-{
+
+.user-table-box {
     margin-left: 100px;
 }
+
 .login-form {
     width: 400px;
-    align-items: center;
-    align-content: center;
 }
-.inventory-h2
-{
+
+.inventory-h2 {
     font-size: 1.5rem;
     margin-bottom: 10px;
 }
-.inventory-table-items
-{
+
+.inventory-table-items {
     font-size: 1rem;
     text-align: center;
     align-items: center;
     align-content: center;
 }
-.inventory-table-header
-{
+
+.inventory-table-header {
     font-size: 1.1rem;
     font-weight: 500;
     border-bottom: 2px solid #142601;
 }
-.outcome-table-header
-{
+
+.outcome-table-header {
     font-size: 1rem;
     font-weight: 500;
     border-bottom: 2px solid #142601;
 }
-.inventory-table-item
-{
+
+.inventory-table-item {
     font-size: 1rem;
     border-bottom: 1px solid #142601;
 }
-.inventory-th
-{
+
+.inventory-th {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
 }
-.inventory-form{
+
+.inventory-form {
     display: flex;
     flex-direction: row;
     align-items: center;
     font-size: 0.8rem;
-    width: 1200px;
 }
-.reports-form{
+
+.reports-form {
     display: flex;
     flex-direction: column;
     align-items: center;
     font-size: 0.8rem;
-    width: 1200px;
 }
-.form-report{
+
+.form-report {
     display: flex;
     flex-direction: column;
-    width: 1200px;
     margin-left: 60px;
 }
-.income-form{
+
+.income-form {
     display: flex;
     flex-direction: column;
     font-size: 0.8rem;
-    width: 1200px;
 }
-.income-form-box
-{
+
+.income-form-box {
     display: flex;
     flex-direction: column;
-    width: 1200px;
 }
-.input-users{
+
+.input-users {
     height: 2rem;
     padding-left: 0.3rem;
     padding-right: 0.3rem;
@@ -196,25 +219,25 @@ body{
     border-radius: 5px;
     border: .5px solid #142601;
     width: 30%;
-    text-align:center;
+    text-align: center;
     align-items: center;
 }
-.input-users::placeholder
-{
+
+.input-users::placeholder {
     color: #538F87;
 }
-.user-form{
+
+.user-form {
     display: flex;
     flex-direction: column;
     font-size: 0.8rem;
-    width: 1100px;
 }
-.input-inventory::placeholder
-{
+
+.input-inventory::placeholder {
     color: #538F87;
 }
-.input-inventory
-{
+
+.input-inventory {
     height: 2rem;
     padding-left: 0.3rem;
     padding-right: 0.3rem;
@@ -226,29 +249,31 @@ body{
     border: .5px solid #142601;
     width: 10%;
 }
-#inventory-date
-{
+
+#inventory-date {
     margin-bottom: 20px;
     width: 180px;
 }
-.inventory-h3
-{
+
+.inventory-h3 {
     font-size: 1.2rem;
     font-weight: 500;
 }
-.user-h3
-{
+
+.user-h3 {
     font-size: 0.8rem;
     margin-right: 40px;
 }
-.inventory-add
-{
+
+.inventory-add {
     margin-bottom: 40px;
     margin-left: 60px;
 }
-.managements-book{
+
+.managements-book {
     margin-left: 60px;
 }
+
 .user-book {
     margin-top: 1rem;
     color: #142601;
@@ -256,23 +281,22 @@ body{
     flex-direction: column;
     font-size: 10px;
     height: 100%;
-    width: 1100px;
     align-items: center;
     align-content: center;
     margin-left: 20px;
 }
 
-.input-incode::placeholder
-{
+.input-incode::placeholder {
     color: #538F87;
 }
-.income-th
-{
+
+.income-th {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 9%;
 }
+
 .income-book {
     margin-top: 1rem;
     color: #142601;
@@ -280,12 +304,11 @@ body{
     flex-direction: column;
     font-size: 10px;
     height: 100%;
-    width: 1200px;
     align-items: center;
     align-content: center;
 }
-.input-income
-{
+
+.input-income {
     height: 30px;
     padding-left: 10px;
     padding-right: 10px;
@@ -299,169 +322,169 @@ body{
     border-left: 0.5px solid #142601;
     margin-right: 10px;
 }
-.outcome-th-1
-{
+
+.outcome-th-1 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 60px;
 }
-.outcome-th-2
-{
+
+.outcome-th-2 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 85px;
 }
-.outcome-th-3
-{
+
+.outcome-th-3 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 120px;
 }
-.outcome-th-4
-{
+
+.outcome-th-4 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 100px;
 }
-.outcome-th-5
-{
+
+.outcome-th-5 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 120px;
 }
-.outcome-th-6
-{
+
+.outcome-th-6 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 95px;
 }
-.outcome-th-7
-{
+
+.outcome-th-7 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 95px;
 }
-.outcome-th-8
-{
+
+.outcome-th-8 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 100px;
 }
-.outcome-th-9
-{
+
+.outcome-th-9 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 140px;
 }
-.outcome-th-10
-{
+
+.outcome-th-10 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 130px;
 }
-.btn-update-row
-{
+
+.btn-update-row {
     margin-left: 5px;
     padding: 8px 8px 8px 8px;
     color: rgb(32, 165, 218);
     border: 1px solid rgb(32, 165, 218);
 }
-.btn-update-row:hover
-{
+
+.btn-update-row:hover {
     padding: 8px 8px 8px 8px;
     color: #fff;
     background-color: rgb(32, 165, 218);
     border: 1px solid rgb(32, 165, 218);
 }
-.btn-danger-row
-{
+
+.btn-danger-row {
     margin-left: 5px;
     padding: 8px 8px 8px 8px;
     color: rgb(218, 32, 32);
     border: 1px solid rgb(218, 32, 32);
 }
-.btn-danger-row:hover 
-{
+
+.btn-danger-row:hover {
     padding: 8px 8px 8px 8px;
     color: #fff;
     border: 1px solid rgb(218, 32, 32);
     background-color: rgb(218, 32, 32);
 }
-.income-th-1
-{
+
+.income-th-1 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 60px;
 }
-.income-th-2
-{
+
+.income-th-2 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 85px;
 }
-.income-th-3
-{
+
+.income-th-3 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 151px;
 }
-.income-th-4
-{
+
+.income-th-4 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 90px;
 }
-.income-th-5
-{
+
+.income-th-5 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 160px;
 }
-.income-th-6
-{
+
+.income-th-6 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 95px;
 }
-.income-th-7
-{
+
+.income-th-7 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 95px;
 }
-.income-th-8
-{
+
+.income-th-8 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 125px;
 }
-.income-th-9
-{
+
+.income-th-9 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
     width: 85px;
 }
-.income-th-10
-{
+
+.income-th-10 {
     padding-left: 0.5rem;
     border-left: 1px solid rgba(20, 38, 1, 0.5);
     padding-right: 0.5rem;
