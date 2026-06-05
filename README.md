@@ -1,13 +1,3 @@
-# Projekt inżynierski
-
-## Autorzy
-
-- Michalina Wittke
-- Jakub Ludwiczak
-- Michał Traskowski
-
-- Promotor: dr Paweł Płaczek
-
 ## Temat projektu
 
 Aplikacja rachunkowa dla Związku Harcerstwa Rzeczpospolitej
@@ -25,14 +15,4 @@ które nie były dostępne wiele lat temu, kiedy powstawała aktualna wersja apl
 ale nikt z nas nie brał udziału w tak dużym projekcie, od momentu powstania pomysłu na projekt do pełnej realizacji postawionego głównego celu. Dodatkowo tak obszerny temat wymaga dokładnego rozeznania się i zaplanowania konkretnych działań w wielu dziedzinach dewelopersko-projektowych. Dodatkowo funkcjonalności aplikacji wymagają od nas poznania podstaw rachunkowości 
 i ekonomii związanymi z organizacjami pozarządowymi. 
 Nasza aplikacja docelowo skierowana jest i tworzona dla Okręgu Wielkopolskiego Związku Harcerstwa Rzeczpospolitej, który obejmuje terenem województwa Wielkopolskie i Lubuskie. Dopuszczamy jednak możliwość rozpowszechnienia naszej aplikacji na pozostałe 11 okręgów, które również dzięki naszym działaniom mogą przyspieszyć swoją pracą. 
-Co najważniejsze realizacja tego konkretnego projektu porusza wszystkie interesujące nas zagadnienia. Każdy z nas interesuje się programowaniem czy projektowaniem samych aplikacji. Będziemy mogli również tworzyć dokumentację oraz rozbudowywać nasze zdolności interpersonalne w trakcie rozmów z Zarządem Okręgu oraz innymi interesariuszami. Nasze działania również obejmują zarządzanie projektem oraz techniki zwinne. Które są dla nas bardzo interesujące. 
-
-
-## Status projektu
-
-- [ ] Ustalenie tematu
-- [ ] Ustalenie celów projektu
-- [ ] Sporządzenie harmonogramu pracy i indywidualnych zasad zaliczenia seminarium
-- [ ] Realizacja projektu
-- [ ] Obrona projektu
-- [ ] Archiwizacja
+Co najważniejsze realizacja tego konkretnego projektu porusza wszystkie interesujące nas zagadnienia. Każdy z nas interesuje się programowaniem czy projektowaniem samych aplikacji. Będziemy mogli również tworzyć dokumentację oraz rozbudowywać nasze zdolności interpersonalne w trakcie rozmów z Zarządem Okręgu oraz innymi interesariuszami. Nasze działania również obejmują zarządzanie projektem oraz techniki zwinne. Które są dla nas bardzo interesujące.
